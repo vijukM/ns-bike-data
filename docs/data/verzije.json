@@ -1,7 +1,18 @@
 {
- "generisano_utc": "2026-12-02T08:16Z",
+ "generisano_utc": "2026-12-02T08:28Z",
  "opis": "Istorija verzija aplikacije (iz git commit-ova; python -m sajt.verzije).",
  "verzije": [
+  {
+   "verzija": "1.2.06",
+   "datum": "2026-12-02T09:28",
+   "naslov": "Podnožje i mapa koja prati temu",
+   "stavke": [
+    "podnožje na svakoj strani: © NaSicu · Miloš Vijuk, sva prava zadržana, izvori podataka",
+    "svetla tema → vektorska mapa belo–crno, tamna → tamno plavo–belo",
+    "autor: od diplomskog do master rada, platforma"
+   ],
+   "commit": null
+  },
   {
    "verzija": "1.2.05",
    "datum": "2026-12-02T09:16",
@@ -10,7 +21,7 @@
     "kartica „Autor · master rad“ sa imenom, zvanjem, fakultetom i smerom",
     "kontakt info@nasicu.rs, prevod na engleski"
    ],
-   "commit": null
+   "commit": "6583f15"
   },
   {
    "verzija": "1.2.04",

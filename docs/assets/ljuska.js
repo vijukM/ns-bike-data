@@ -8,7 +8,7 @@ const LJ = (() => {
   if (location.protocol !== "file:" && /\.html$/.test(location.pathname))
     history.replaceState(history.state, "", location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") + location.search + location.hash);
   // verzija aplikacije 1.X.YY: +1 na kraju pri svakom commit-u koji menja aplikaciju (ne i podatke), posle .99 ide 1.(X+1).00
-  const VERZIJA = "1.2.05";
+  const VERZIJA = "1.2.06";
   const IK = {
     home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
     map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
@@ -670,7 +670,12 @@ const LJ = (() => {
       <button class="dugme malo prijava-dugme" id="prijava-dugme" aria-haspopup="dialog">${ik("user")}<span>Prijava</span></button>`;
 
     main.parentNode.insertBefore(ljuska, main);
-    glavno.append(gornja, gornjiMeni(strana), main);
+    // podnožje svake strane: autorska prava platforme; podaci ostaju pod uslovima svojih izvora (detalji: O projektu)
+    const podnozje = document.createElement("footer");
+    podnozje.className = "podnozje";
+    podnozje.innerHTML = `<span>© ${Math.max(2026, new Date().getFullYear())} NaSicu · Miloš Vijuk. Sva prava zadržana.</span>
+      <span>Podaci pripadaju svojim izvorima (UGZINS, OpenStreetMap saradnici, Open-Meteo) — <a href="o-projektu">O projektu</a></span>`;
+    glavno.append(gornja, gornjiMeni(strana), main, podnozje);
     ljuska.append(meni, glavno);
 
     // događaji
