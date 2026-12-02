@@ -208,17 +208,24 @@ const PREVOD = (() => {
   const opis = (el) => (el ? el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.classList && el.classList[0] ? "." + el.classList[0] : "") : "");
 
   function tekstCvor(n) {
+    if (!n.isConnected) return;                       // već zamenjen (npr. ceo naslov preveden pre ovog zapisa)
     const s = n.data;
     if (gotovo.get(n) === s || !SLOVO.test(s) && !/\d/.test(s)) return;
     if (!n.parentElement || preskocen(n.parentElement)) return;
     const p = prevedi(s);
-    if (p == null) { zabelezi(rastavi(s.trim().replace(/\s+/g, " ")).kljuc, opis(n.parentElement)); gotovo.set(n, s); return; }
+    if (p == null) {
+      // deo naslova u više delova (parser ga dodaje pre <em>): ceo naslov se prevodi kad je strana učitana (naslov())
+      if (!n.parentElement.closest("h1")) zabelezi(rastavi(s.trim().replace(/\s+/g, " ")).kljuc, opis(n.parentElement));
+      gotovo.set(n, s); return;
+    }
     gotovo.set(n, p);
     if (p !== s) n.data = p;
   }
   function atribut(el, ime) {
     const s = el.getAttribute(ime);
     if (s == null || !SLOVO.test(s)) return;
+    // data-ne-prevodi="aria-label title": strana je taj atribut već napisala na jeziku posetioca (npr. nazivi događaja)
+    if (el.dataset && el.dataset.nePrevodi && el.dataset.nePrevodi.split(" ").includes(ime)) return;
     let mapa = gotovoAtr.get(el);
     if (mapa && mapa[ime] === s) return;
     if (preskocen(el)) return;
@@ -264,7 +271,10 @@ const PREVOD = (() => {
   posmatrac.observe(document.documentElement, {
     childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...ATRIBUTI, "value"],
   });
-  document.addEventListener("DOMContentLoaded", () => obidji(document.documentElement));
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("h1").forEach(naslov);
+    obidji(document.documentElement);
+  });
 
   // ---------------------------------------------------------------- tekst iz koda (ECharts platno i sl.)
   function t(s) {

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NaSicu</title>
-  <meta name="description" content="Praznici, raspust i događaji i broj biciklista — uskoro.">
+  <meta name="description" content="Kalendar praznika, Kritičnih masa i važnih događaja u Novom Sadu od 2021: vreme tog dana i broj biciklista.">
   <script>try{var d=document.documentElement,t=localStorage.getItem("ns-tema")||"dark",z=JSON.parse(localStorage.getItem("ns-izgled")||"{}")||{};if(t==="sistem")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;if(!z.raspored&&localStorage.getItem("ns-meni-uzak")==="1")z.raspored="uzak";["boja","gustina","raspored","sirina"].forEach(function(k){if(z[k])d.dataset[k]=z[k]});if(z.smer)d.dir=z.smer}catch(e){}</script>
   <meta name="robots" content="noindex, nofollow">
-  <script src="assets/prevod.js?v=202612021400"></script>
-  <script src="assets/kapija.js?v=202612021400"></script>
+  <script src="assets/prevod.js?v=202612021800"></script>
+  <script src="assets/kapija.js?v=202612021800"></script>
   <link rel="icon" href="assets/slike/brend/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/slike/brend/NaSicu_ikonica_NS.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/slike/brend/favicon-32.png">
@@ -20,16 +20,33 @@
   <meta property="og:image" content="https://nasicu.rs/assets/slike/brend/og-slika.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/stil.css?v=202612021400">
+  <link rel="stylesheet" href="assets/stil.css?v=202612021800">
 </head>
 <body data-strana="praznici" data-putanja="Analize|Praznici i događaji">
-  <!-- strana u izradi: sadržaj (skicu i plan) crta assets/uskoro.js -->
-  <main class="sadrzaj" id="sadrzaj"></main>
-
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"
-          integrity="sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR" crossorigin="anonymous"></script>
-  <script src="assets/zajednicko.js?v=202612021400"></script>
-  <script src="assets/ljuska.js?v=202612021400"></script>
-  <script src="assets/uskoro.js?v=202612021400"></script>
+  <main class="sadrzaj" id="sadrzaj">
+    <header class="zaglavlje-strane pojava">
+      <div>
+        <span class="eyebrow">Kalendar · praznici, Kritične mase i važni dani</span>
+        <h1>Praznici i <em>događaji</em></h1>
+        <p class="uvod">Svi državni i verski praznici, Kritične mase i važni dani u Novom Sadu od 2021. godine — uz vreme tog dana i broj biciklista na brojačima.</p>
+      </div>
+      <div class="akcije-zaglavlja">
+        <button type="button" class="dugme" id="dg-ics" title="Preuzmi prikazane događaje kao kalendar (.ics)">Preuzmi .ics</button>
+        <button type="button" class="dugme primarno" id="dg-dodaj" aria-haspopup="dialog">+ Dodaj</button>
+      </div>
+    </header>
+    <section class="dg-kpi pojava" id="dg-kpi" aria-label="Ukratko"></section>
+    <section class="kartica pojava dg-kartica">
+      <div class="dg-alati" id="dg-alati"></div>
+      <div id="dg-prikaz" class="dg-prikaz" aria-live="polite"></div>
+    </section>
+    <div class="mreza-2">
+      <section class="kartica pojava" id="dg-km"></section>
+      <section class="kartica pojava" id="dg-zanimljivo"></section>
+    </div>
+  </main>
+  <script src="assets/zajednicko.js?v=202612021800"></script>
+  <script src="assets/ljuska.js?v=202612021800"></script>
+  <script src="assets/praznici.js?v=202612021800"></script>
 </body>
 </html>

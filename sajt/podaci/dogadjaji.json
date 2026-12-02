@@ -1,0 +1,723 @@
+{
+  "opis": "Događaji za stranu „Praznici i događaji“ (python -m sajt.dogadjaji → docs/data/dogadjaji.json). Praznike, međunarodne dane i promenu vremena generator računa sam; ovde su događaji sa izvorom. Kritične mase: objave NSBI (nsbi.org.rs, oznaka „kritična masa“), pregledano 2. 12. 2026. datum_procena = objava ne navodi dan, uzet poslednji petak u mesecu (pravilo NSBI). Novi događaj: dodaj red (id, datum, tip, naziv) — bez izmene koda.",
+  "kriticna_masa": {
+    "pravilo": "svakog poslednjeg petka u mesecu",
+    "mesto": "Subin plato, Limanski park",
+    "prva": "2012-04-27",
+    "vozni_do_sada": "130+",
+    "prosek_ucesnika": "550+",
+    "rekord_ucesnika": "2.500+",
+    "prosecna_ruta_km": 12,
+    "prosecna_brzina_kmh": 13,
+    "url": "https://nsbi.org.rs/sr/novosadska-kriticna-masa",
+    "mesto_en": "Suba plateau, Liman park"
+  },
+  "dogadjaji": [
+    {
+      "id": "km-2021-06",
+      "datum": "2021-06-11",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa — jun 2021",
+      "opis": "Prva vožnja u 2021. godini: slavlje bicikliranja, zelenila i zdravlja.",
+      "mesto": "Limanski park",
+      "ruta": "Narodnog fronta, Bulevar cara Lazara, Bulevar Evrope, Futoški put, Bate Brkića, Bulevar Jovana Dučića, Bulevar oslobođenja, Jevrejska, Bulevar Mihajla Pupina — završetak na Trgu slobode",
+      "url": "https://nsbi.org.rs/sr/novosadska-kriticna-masa-jun-2021",
+      "en": {
+        "naziv": "Critical Mass — June 2021",
+        "opis": "The first ride of 2021: celebrating cycling, greenery and health.",
+        "mesto": "Liman park",
+        "ruta": "Narodnog fronta, Bulevar cara Lazara, Bulevar Evrope, Futoški put, Bate Brkića, Bulevar Jovana Dučića, Bulevar oslobođenja, Jevrejska, Bulevar Mihajla Pupina — ending at Liberty Square"
+      }
+    },
+    {
+      "id": "km-2021-07",
+      "datum": "2021-07-30",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Letnje kuliranje",
+      "opis": "Poslednji petak u julu — zajednička letnja vožnja.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/letnje-kuliranje-sa-kriticnom-masom",
+      "en": {
+        "naziv": "Critical Mass: Summer chill",
+        "opis": "The last Friday in July — a summer ride together.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2021-09",
+      "datum": "2021-09-18",
+      "vreme": "16:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa za 10. rođendan NSBI",
+      "opis": "Tribina „Biciklisti pitaju grad“ u 14:30, vožnja od nešto više od 11 km u 16 h, zatim rođendanska žurka na platou SPENS u 18 h.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/10-rodendan-novosadske-biciklisticke-inicijative",
+      "en": {
+        "naziv": "Critical Mass for NSBI's 10th birthday",
+        "opis": "“Cyclists ask the city” panel at 14:30, a ride of just over 11 km at 16:00, then the birthday party at the SPENS plateau at 18:00.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-03",
+      "datum": "2022-03-25",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Novosadsko biciklističko proleće",
+      "opis": "Prva vožnja u 2022: nešto više od 400 biciklista, oko 10 km i dva mosta (Žeželjev i Varadinski).",
+      "mesto": "Subin plato, Limanski park",
+      "ucesnika": "400+",
+      "url": "https://nsbi.org.rs/sr/novosadsko-biciklisticko-prolece-sa-kriticnom-masom",
+      "en": {
+        "naziv": "Critical Mass: Novi Sad cycling spring",
+        "opis": "The first ride of 2022: just over 400 cyclists, about 10 km and two bridges (Žeželj and Varadin).",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-04",
+      "datum": "2022-04-29",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Troši kalorije, ne gorivo",
+      "opis": "Bicikl kao jeftin i zdrav prevoz; mesec u kome Kritična masa puni 10 godina (prva vožnja 27. 4. 2012.).",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-trosi-kalorije-ne-gorivo",
+      "en": {
+        "naziv": "Critical Mass: Burn calories, not fuel",
+        "opis": "The bicycle as cheap and healthy transport; the month Critical Mass turned 10 (first ride on 27 Apr 2012).",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-06-03",
+      "datum": "2022-06-03",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa na Svetski dan bicikla",
+      "opis": "Ceo dan za bicikl: bici doručak u 8 h, Kritična masa u 18 h i bici bioskop u 20 h.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/medunarodni-dan-bicikla-bici-dorucak-kriticna-masa-bici-bioskop",
+      "en": {
+        "naziv": "Critical Mass on World Bicycle Day",
+        "opis": "A whole day for the bicycle: bike breakfast at 8:00, Critical Mass at 18:00 and bike cinema at 20:00.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-06",
+      "datum": "2022-06-24",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Letnji raspust",
+      "opis": "Vožnja za početak letnjeg raspusta i sve više mladih na biciklima.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-letnji-raspust",
+      "en": {
+        "naziv": "Critical Mass: Summer holidays",
+        "opis": "A ride for the start of the summer holidays and more and more young people on bikes.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-08",
+      "datum": "2022-08-26",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Most koji nas (ne)spaja",
+      "opis": "Tema: prelazak biciklom preko Mosta slobode.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-most-koji-nas-nespaja",
+      "en": {
+        "naziv": "Critical Mass: The bridge that (doesn’t) connect us",
+        "opis": "Theme: crossing Liberty Bridge by bike.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-09",
+      "datum": "2022-09-22",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Dan bez automobila",
+      "opis": "U okviru Evropske nedelje mobilnosti; posle vožnje tribina „Biciklisti pitaju grad“ u 18:15.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-dan-bez-automobila-i-tribina-biciklisti-pitaju-grad",
+      "en": {
+        "naziv": "Critical Mass: Car-free day",
+        "opis": "Part of European Mobility Week; after the ride, the “Cyclists ask the city” panel at 18:15.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-10",
+      "datum": "2022-10-28",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Neke nove staze",
+      "opis": "Poruka gradu da su potrebne nove biciklističke staze.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/oktobarska-kriticna-masa-neke-nove-staze",
+      "en": {
+        "naziv": "Critical Mass: Some new paths",
+        "opis": "A message to the city that new bike paths are needed.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2022-11",
+      "datum": "2022-11-25",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Da li se vidimo?",
+      "opis": "Tema: svetla i vidljivost biciklista; kratka ruta od oko 8 km (Liman, nasip, Telep).",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-da-li-se-vidimo",
+      "en": {
+        "naziv": "Critical Mass: Can we see each other?",
+        "opis": "Theme: bike lights and visibility; a short route of about 8 km (Liman, the embankment, Telep).",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2023-03",
+      "datum": "2023-03-31",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Lepo vreme = vožnja bajsom!",
+      "opis": "Prva prolećna vožnja u 2023.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-lepo-vreme-voznja-bajsom",
+      "en": {
+        "naziv": "Critical Mass: Nice weather = bike ride!",
+        "opis": "The first spring ride of 2023.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2023-04",
+      "datum": "2023-04-22",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Ne ostavljaj posao na pola",
+      "opis": "Za nastavak rekonstrukcije staze duž Futoške ulice i Futoškog puta.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-ne-ostavljaj-posao-na-pola",
+      "en": {
+        "naziv": "Critical Mass: Don't leave the job half done",
+        "opis": "For continuing the reconstruction of the path along Futoška Street and Futoški put.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2023-05",
+      "datum": "2023-05-27",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Veća gužva, više nasilja u saobraćaju",
+      "opis": "Prvi put otkazana od 2012. godine.",
+      "status": "otkazano",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/prvi-put-otkazana-novosadska-kriticna-masa",
+      "en": {
+        "naziv": "Critical Mass: More congestion, more violence in traffic",
+        "opis": "Cancelled for the first time since 2012.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "dog-2023-06-03",
+      "datum": "2023-06-03",
+      "vreme": "11:00",
+      "tip": "biciklisticki",
+      "naziv": "Vožnjica za Svetski dan bicikla",
+      "opis": "Kratka vožnja za decu i roditelje.",
+      "mesto": "Limanski park",
+      "url": "https://nsbi.org.rs/sr/voznjica-za-svetski-dan-bicikla",
+      "en": {
+        "naziv": "Kids’ ride for World Bicycle Day",
+        "opis": "A short ride for children and parents.",
+        "mesto": "Liman park"
+      }
+    },
+    {
+      "id": "km-2023-06",
+      "datum": "2023-06-30",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Kuda dalje?",
+      "opis": "Tema: prekid mreže staza u širem centru grada (Jovana Subotića, Kisačka, Šafarikova, Temerinska).",
+      "mesto": "Subin plato, Limanski park",
+      "datum_procena": true,
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-kuda-dalje",
+      "en": {
+        "naziv": "Critical Mass: Where next?",
+        "opis": "Theme: the gap in the path network in the wider city centre (Jovana Subotića, Kisačka, Šafarikova, Temerinska).",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2023-07",
+      "datum": "2023-07-28",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Centar za sve",
+      "opis": "Za biciklističke staze u centru grada (Jovana Subotića, Temerinska, Šafarikova).",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-centar-za-sve",
+      "en": {
+        "naziv": "Critical Mass: A centre for everyone",
+        "opis": "For bike paths in the city centre (Jovana Subotića, Temerinska, Šafarikova).",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2023-08",
+      "datum": "2023-08-25",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Ne napredujemo",
+      "opis": "Povodom izmena Zakona o bezbednosti saobraćaja.",
+      "mesto": "Limanski park",
+      "url": "https://nsbi.org.rs/sr/biciklisti-o-izmenama-zakona-ne-napredujemo",
+      "en": {
+        "naziv": "Critical Mass: We're not making progress",
+        "opis": "On the amendments to the Road Traffic Safety Act.",
+        "mesto": "Liman park"
+      }
+    },
+    {
+      "id": "km-2023-09",
+      "datum": "2023-09-22",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Dan bez automobila 2023.",
+      "opis": "U okviru Evropske nedelje mobilnosti, uz tribinu „Biciklisti pitaju grad“; vožnju je posetila delegacija EU.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-dan-bez-automobila-2023-i-tribina-biciklisti-pitaju-grad",
+      "en": {
+        "naziv": "Critical Mass: Car-free day 2023",
+        "opis": "Part of European Mobility Week, with the “Cyclists ask the city” panel; an EU delegation joined the ride.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2024-02",
+      "datum": "2024-02-23",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Nasip je za bicikliste!",
+      "opis": "Vožnja od oko 15 km za bezbednu stazu na nasipu (EuroVelo); okupljanje u 16:50.",
+      "mesto": "Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-nasip-je-za-bicikliste",
+      "en": {
+        "naziv": "Critical Mass: The embankment is for cyclists!",
+        "opis": "A ride of about 15 km for a safe path on the embankment (EuroVelo); gathering at 16:50.",
+        "mesto": "Liman park"
+      }
+    },
+    {
+      "id": "km-2024-03",
+      "datum": "2024-03-29",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Vreme ide, ali biciklisti stoje",
+      "opis": "Za biciklističku infrastrukturu u Petrovaradinu; okupljanje u 16:30.",
+      "mesto": "Subin plato, Limanski park",
+      "datum_procena": true,
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-vreme-ide-ali-biciklisti-stoje",
+      "en": {
+        "naziv": "Critical Mass: Time moves, but cyclists stand still",
+        "opis": "For cycling infrastructure in Petrovaradin; gathering at 16:30.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2024-04",
+      "datum": "2024-04-22",
+      "vreme": "18:10",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Točak okreni, planetu promeni",
+      "opis": "Na Dan planete Zemlje; okupljanje u 17:30.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-tocak-okreni-planetu-promeni",
+      "en": {
+        "naziv": "Critical Mass: Turn the wheel, change the planet",
+        "opis": "On Earth Day; gathering at 17:30.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2024-06",
+      "datum": "2024-06-14",
+      "vreme": "17:30",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Piši – briši",
+      "opis": "Povodom Svetskog dana bicikla.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-pisi-brisi",
+      "en": {
+        "naziv": "Critical Mass: Write – erase",
+        "opis": "For World Bicycle Day.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2024-08",
+      "datum": "2024-08-30",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Potraga za bici stazama",
+      "opis": "Tema: prekidi u mreži biciklističkih staza; okupljanje u 17:30.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-potraga-za-bici-stazama",
+      "en": {
+        "naziv": "Critical Mass: In search of bike paths",
+        "opis": "Theme: gaps in the bike path network; gathering at 17:30.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2025-01",
+      "datum": "2025-01-31",
+      "vreme": "17:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Istrajno za istinu",
+      "opis": "Iz kampusa Univerziteta, uoči blokade tri novosadska mosta 1. februara.",
+      "mesto": "Kampus Univerziteta u Novom Sadu",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-istrajno-za-istinu",
+      "en": {
+        "naziv": "Critical Mass: Persistent for the truth",
+        "opis": "From the university campus, ahead of the blockade of three Novi Sad bridges on 1 February.",
+        "mesto": "University of Novi Sad campus"
+      }
+    },
+    {
+      "id": "dog-2025-02-22",
+      "datum": "2025-02-22",
+      "vreme": "10:00",
+      "tip": "biciklisticki",
+      "naziv": "Istrajno za istinu — duatlon štafeta",
+      "opis": "Trkači od Štranda do Rektorata, zatim biciklisti do Železničke stanice; 16 minuta tišine u 11:52.",
+      "mesto": "Štrand → Rektorat → Železnička stanica",
+      "url": "https://nsbi.org.rs/sr/istrajno-za-istinu-duatlon-edition",
+      "en": {
+        "naziv": "Persistent for the truth — duathlon relay",
+        "opis": "Runners from Štrand to the Rectorate, then cyclists to the railway station; 16 minutes of silence at 11:52.",
+        "mesto": "Štrand → Rectorate → Railway station"
+      }
+    },
+    {
+      "id": "km-2025-02",
+      "datum": "2025-02-28",
+      "tip": "kriticna_masa",
+      "naziv": "Februarska Kritična masa",
+      "opis": "Otkazana: NSBI je 1. 3. u Nišu, uz podršku studentskim blokadama.",
+      "status": "otkazano",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/otkazana-februarska-kriticna-masa",
+      "en": {
+        "naziv": "February Critical Mass",
+        "opis": "Cancelled: NSBI went to Niš on 1 March in support of the student blockades.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2025-03",
+      "datum": "2025-03-28",
+      "vreme": "16:30",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa vozi za pravdu",
+      "opis": "U znak sećanja na 16 nastradalih; ruta od oko 10,7 km.",
+      "mesto": "Rektorat (Ul. Zorana Đinđića)",
+      "url": "https://nsbi.org.rs/sr/novosadska-kriticna-masa-vozi-za-pravdu-u-znak-secanja-na-16-nastradalih-gradjana",
+      "en": {
+        "naziv": "Critical Mass rides for justice",
+        "opis": "In memory of the 16 victims; a route of about 10.7 km.",
+        "mesto": "Rectorate (Zorana Đinđića St.)"
+      }
+    },
+    {
+      "id": "dog-2025-03-28",
+      "datum": "2025-03-28",
+      "vreme": "18:00",
+      "tip": "biciklisticki",
+      "naziv": "Tribina: Snežana Radojičić — život na dva točka",
+      "opis": "Priča najpoznatije srpske cikloputnice, posle Kritične mase.",
+      "mesto": "Novi Sad",
+      "url": "https://nsbi.org.rs/sr/snezana-radojicic-u-novom-sadu-inspirativna-prica-o-zivotu-na-dva-tocka",
+      "en": {
+        "naziv": "Talk: Snežana Radojičić — life on two wheels",
+        "opis": "The story of Serbia's best-known cycle traveller, after Critical Mass.",
+        "mesto": "Novi Sad"
+      }
+    },
+    {
+      "id": "km-2025-06-03",
+      "datum": "2025-06-03",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Donatorska Kritična masa na Svetski dan bicikla",
+      "opis": "U duhu studentske borbe za pravdu; okupljanje u 17:40.",
+      "mesto": "Subin plato, Limanski park",
+      "datum_procena": true,
+      "napomena_datuma": "objava navodi Svetski dan bicikla (3. jun), ali ne i dan vožnje",
+      "url": "https://nsbi.org.rs/sr/donatorska-kriticna-masa-na-svetski-dan-bicikla",
+      "en": {
+        "naziv": "Donation Critical Mass on World Bicycle Day",
+        "opis": "In the spirit of the students’ fight for justice; gathering at 17:40.",
+        "mesto": "Suba plateau, Liman park",
+        "napomena_datuma": "the post mentions World Bicycle Day (3 June) but not the day of the ride"
+      }
+    },
+    {
+      "id": "km-2025-06",
+      "datum": "2025-06-21",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa traži veći budžet za bicikliste",
+      "opis": "Za veća ulaganja u biciklističku infrastrukturu; okupljanje u 17:40.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/junska-kriticna-masa-trazi-veci-budzet-za-bicikliste",
+      "en": {
+        "naziv": "Critical Mass asks for a bigger budget for cyclists",
+        "opis": "For more investment in cycling infrastructure; gathering at 17:40.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2025-11",
+      "datum": "2025-11-28",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Vožnja sećanja na Đerđa Boršija",
+      "opis": "Memorijalna vožnja od oko 8 km; posle vožnje postavljen „ghost bike“. Okupljanje u 17:30.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/novembarska-kriticna-masa-voznja-secanja-na-djerdja-borsija",
+      "en": {
+        "naziv": "Critical Mass: Ride in memory of Đerđ Borši",
+        "opis": "A memorial ride of about 8 km; afterwards a “ghost bike” was placed. Gathering at 17:30.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2026-03-10",
+      "datum": "2026-03-10",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Memorijalna Kritična masa",
+      "opis": "Vanredna vožnja u čast biciklisti stradalom na Bulevaru kneza Miloša; okupljanje u 17:30.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/memorijalna-kriticna-masa-u-cast-stradalom-biciklisti",
+      "en": {
+        "naziv": "Memorial Critical Mass",
+        "opis": "An extra ride in honour of the cyclist killed on Bulevar kneza Miloša; gathering at 17:30.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2026-03-21",
+      "datum": "2026-03-21",
+      "vreme": "12:10",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa za Futoški park",
+      "opis": "Na Međunarodni dan šuma, sa inicijativom „Futoški je naš“; okupljanje u 11:30, 16 minuta tišine u 11:52.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-vozi-za-futoski-park",
+      "en": {
+        "naziv": "Critical Mass for Futoški park",
+        "opis": "On the International Day of Forests, with the “Futoški je naš” initiative; gathering at 11:30, 16 minutes of silence at 11:52.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2026-06",
+      "datum": "2026-06-05",
+      "vreme": "18:30",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa + Bici bioskop",
+      "opis": "Svetski dan bicikla: vožnja, pa donatorski bici bioskop; prikupljeno 65.680 dinara za NSBI.",
+      "mesto": "Subin plato, Limanski park",
+      "url": "https://nsbi.org.rs/sr/solidarnost-na-dva-tocka-novosadski-biciklisti-vozili-za-nsbi",
+      "en": {
+        "naziv": "Critical Mass + Bike cinema",
+        "opis": "World Bicycle Day: a ride, then a donation bike cinema; 65,680 dinars raised for NSBI.",
+        "mesto": "Suba plateau, Liman park"
+      }
+    },
+    {
+      "id": "km-2026-08",
+      "datum": "2026-08-28",
+      "vreme": "18:00",
+      "tip": "kriticna_masa",
+      "naziv": "Kritična masa: Staza, NE kazna!",
+      "opis": "Za bezbedne biciklističke staze u Petrovaradinu.",
+      "mesto": "Limanski park",
+      "url": "https://nsbi.org.rs/sr/kriticna-masa-staza-ne-kazna",
+      "en": {
+        "naziv": "Critical Mass: A path, NOT a fine!",
+        "opis": "For safe bike paths in Petrovaradin.",
+        "mesto": "Liman park"
+      }
+    },
+    {
+      "id": "dog-2022-09-28",
+      "datum": "2022-09-28",
+      "do": "2022-09-29",
+      "tip": "biciklisticki",
+      "naziv": "Prva nacionalna biciklistička konferencija",
+      "opis": "Prvi dan u Skupštini AP Vojvodine, drugi u Privrednoj komori Vojvodine.",
+      "mesto": "Novi Sad",
+      "url": "https://nsbi.org.rs/sr/prva-nacionalna-biciklisticka-konferencija",
+      "en": {
+        "naziv": "First national cycling conference",
+        "opis": "Day one at the Assembly of AP Vojvodina, day two at the Vojvodina Chamber of Commerce.",
+        "mesto": "Novi Sad"
+      }
+    },
+    {
+      "id": "grad-2022-01-13",
+      "datum": "2022-01-13",
+      "tip": "grad",
+      "naziv": "Otvaranje: Novi Sad — Evropska prestonica kulture 2022",
+      "opis": "Početak godine u kojoj je Novi Sad bio Evropska prestonica kulture.",
+      "mesto": "Novi Sad",
+      "en": {
+        "naziv": "Opening: Novi Sad — European Capital of Culture 2022",
+        "opis": "The start of the year in which Novi Sad was a European Capital of Culture.",
+        "mesto": "Novi Sad"
+      }
+    },
+    {
+      "id": "grad-exit-2021",
+      "datum": "2021-07-08",
+      "do": "2021-07-11",
+      "tip": "grad",
+      "naziv": "EXIT festival",
+      "mesto": "Petrovaradinska tvrđava",
+      "en": {
+        "naziv": "EXIT festival",
+        "mesto": "Petrovaradin Fortress"
+      }
+    },
+    {
+      "id": "grad-exit-2022",
+      "datum": "2022-07-07",
+      "do": "2022-07-10",
+      "tip": "grad",
+      "naziv": "EXIT festival",
+      "mesto": "Petrovaradinska tvrđava",
+      "en": {
+        "naziv": "EXIT festival",
+        "mesto": "Petrovaradin Fortress"
+      }
+    },
+    {
+      "id": "grad-exit-2023",
+      "datum": "2023-07-06",
+      "do": "2023-07-09",
+      "tip": "grad",
+      "naziv": "EXIT festival",
+      "mesto": "Petrovaradinska tvrđava",
+      "en": {
+        "naziv": "EXIT festival",
+        "mesto": "Petrovaradin Fortress"
+      }
+    },
+    {
+      "id": "grad-exit-2024",
+      "datum": "2024-07-10",
+      "do": "2024-07-14",
+      "tip": "grad",
+      "naziv": "EXIT festival",
+      "mesto": "Petrovaradinska tvrđava",
+      "en": {
+        "naziv": "EXIT festival",
+        "mesto": "Petrovaradin Fortress"
+      }
+    },
+    {
+      "id": "grad-exit-2025",
+      "datum": "2025-07-10",
+      "do": "2025-07-13",
+      "tip": "grad",
+      "naziv": "EXIT festival",
+      "mesto": "Petrovaradinska tvrđava",
+      "en": {
+        "naziv": "EXIT festival",
+        "mesto": "Petrovaradin Fortress"
+      }
+    },
+    {
+      "id": "grad-2024-11-01",
+      "datum": "2024-11-01",
+      "tip": "grad",
+      "naziv": "Pad nadstrešnice na Železničkoj stanici",
+      "opis": "Tragedija u kojoj je stradalo 16 ljudi; usledili su višemesečni protesti i blokade.",
+      "mesto": "Železnička stanica",
+      "en": {
+        "naziv": "Collapse of the canopy at the railway station",
+        "opis": "A tragedy in which 16 people died; months of protests and blockades followed.",
+        "mesto": "Railway station"
+      }
+    },
+    {
+      "id": "grad-2025-02-01",
+      "datum": "2025-02-01",
+      "tip": "grad",
+      "naziv": "Blokada tri novosadska mosta",
+      "opis": "Celodnevna blokada mostova; saobraćaj u gradu znatno izmenjen.",
+      "mesto": "Most slobode, Varadinski most, Žeželjev most",
+      "en": {
+        "naziv": "Blockade of three Novi Sad bridges",
+        "opis": "An all-day blockade of the bridges; traffic in the city changed considerably.",
+        "mesto": "Liberty Bridge, Varadin Bridge, Žeželj Bridge"
+      }
+    },
+    {
+      "id": "pod-2026-09",
+      "datum": "2026-09-01",
+      "do": "2026-10-07",
+      "tip": "podaci",
+      "naziv": "Brojači nisu čitani",
+      "opis": "Između kraja očišćene istorije i početka čitanja uživo nema podataka (šifra „nije preuzeto“).",
+      "en": {
+        "naziv": "Counters not read",
+        "opis": "Between the end of the cleaned history and the start of live readings there is no data (code “nije_preuzeto”)."
+      }
+    },
+    {
+      "id": "pod-2026-10-09",
+      "datum": "2026-10-09",
+      "tip": "podaci",
+      "naziv": "Početak čitanja brojača uživo",
+      "opis": "Od ovog dana NaSicu svakog sata sam čita brojače.",
+      "en": {
+        "naziv": "Live counter readings begin",
+        "opis": "From this day NaSicu reads the counters itself every hour."
+      }
+    },
+    {
+      "id": "pod-2026-10-23",
+      "datum": "2026-10-23",
+      "tip": "podaci",
+      "naziv": "Brojač 28 ponovo broji oba smera",
+      "opis": "Od 18. 4. 2026. jedan smer nije brojao; popravljen u 13 h.",
+      "en": {
+        "naziv": "Counter 28 counts both directions again",
+        "opis": "From 18 Apr 2026 one direction was not counted; repaired at 13:00."
+      }
+    },
+    {
+      "id": "pod-2026-11-20",
+      "datum": "2026-11-20",
+      "do": null,
+      "tip": "podaci",
+      "naziv": "Izvor UGZINS ne šalje podatke o biciklistima",
+      "opis": "Od 20. 11. 2026. u 17 h fajl brojača se ne osvežava, a od 25. 11. je prazan; drumski saobraćaj ponovo radi od 25. 11.",
+      "en": {
+        "naziv": "UGZINS source is not sending cyclist data",
+        "opis": "From 20 Nov 2026 at 17:00 the counter file is not updated, and since 25 Nov it has been empty; road traffic works again since 25 Nov."
+      }
+    }
+  ]
+}
