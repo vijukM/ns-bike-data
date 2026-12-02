@@ -80,6 +80,7 @@ jobs:
             python -m sajt.sati_novi
           fi
           python -m sajt.danas --juce          # konačni snimak jučerašnjeg dana za „Danas uživo“ (izbor dana)
+          python -m sajt.dogadjaji || true     # „Praznici i događaji“: praznici + vreme po danu (Open-Meteo arhiva i prognoza)
 
       # rezerva koja nije čitala (za sat već postoji čitanje) ne menja ništa: bez obnove sajta i bez commit-a
       - name: Sajt — „danas do Xh“ po stanici (docs/data/uzivo.json)
@@ -106,7 +107,7 @@ jobs:
           [ -e docs/data/uzivo.json ] && git add docs/data/uzivo.json
           [ -e docs/data/danas.json ] && git add docs/data/danas.json
           [ -e docs/data/citanja.json ] && git add docs/data/citanja.json
-          git add docs/data/istorija docs/data/staze_analiza.json docs/data/dani 2>/dev/null || true
+          git add docs/data/istorija docs/data/staze_analiza.json docs/data/dani docs/data/dogadjaji.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nema promena"; exit 0; fi
           git commit -q -m "podaci: čitanje $(TZ=Europe/Belgrade date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3 4; do

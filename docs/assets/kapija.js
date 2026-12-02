@@ -198,6 +198,9 @@ const KAPIJA = (() => {
   // privremeni ulaz se zatvara čim istekne, i na otvorenoj strani
   if (privremen()) setTimeout(() => location.reload(), Math.min(ulaz().do - Date.now() + 1000, 2 ** 31 - 1));
   if (!kod && otvorena()) return javno;
+  // javne strane (bez lozinke i pre nego što ceo sajt postane javan): „Praznici i događaji“
+  const JAVNE = ["praznici"];
+  if (!kod && JAVNE.includes(location.pathname.replace(/\.html$/, "").split("/").pop())) return javno;
   if (kod && otvorena() && !privremen()) { history.replaceState(null, "", bezKoda()); return javno; }
 
   // sadržaj strane se ne prikazuje dok se ne unese lozinka (ili ne proveri link)

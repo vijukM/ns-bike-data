@@ -8,7 +8,7 @@ const LJ = (() => {
   if (location.protocol !== "file:" && /\.html$/.test(location.pathname))
     history.replaceState(history.state, "", location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") + location.search + location.hash);
   // verzija aplikacije 1.X.YY: +1 na kraju pri svakom commit-u koji menja aplikaciju (ne i podatke), posle .99 ide 1.(X+1).00
-  const VERZIJA = "1.2.06";
+  const VERZIJA = "1.3.00";
   const IK = {
     home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
     map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
@@ -84,7 +84,7 @@ const LJ = (() => {
       { id: "kalendar", t: "Kalendar", href: "kalendar", ik: "calendar", oznaka: "NOVO" },
       { id: "rekordi", t: "Rekordi i zanimljivosti", href: "rekordi", ik: "trophy", oznaka: "NOVO" }] },
     { grupa: "Analize", stavke: [
-      { id: "praznici", t: "Praznici i događaji", href: "praznici", ik: "star", zakljucano: true },
+      { id: "praznici", t: "Praznici i događaji", href: "praznici", ik: "star", oznaka: "NOVO" },
       { id: "ritam", t: "Ritam grada", href: "ritam", ik: "pulse", oznaka: "NOVO" },
       { id: "kvalitet", t: "Kvalitet podataka", href: "kvalitet", ik: "shield", zakljucano: true }] },
     { grupa: "Prognoza", stavke: [

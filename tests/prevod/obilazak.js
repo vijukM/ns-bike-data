@@ -14,7 +14,8 @@ const path = require("path");
 const BAZA = process.argv[2] || "http://localhost:8766/";
 const IZLAZ = process.argv[3] || "promaseno.json";
 const STRANE = ["", "danas", "mapa", "staze", "grafici", "stanice", "stanica?id=23a", "stanica?id=28", "stanica?id=36b",
-  "poredjenje", "poredjenje?id=34a,23a,42a", "kalendar", "rekordi", "ritam", "o-projektu", "kamere", "preuzimanje", "razvoj", "nepostojeca-strana"];
+  "poredjenje", "poredjenje?id=34a,23a,42a", "kalendar", "rekordi", "praznici", "praznici?prikaz=godina", "praznici?prikaz=spisak&dan=2025-03-28",
+  "ritam", "o-projektu", "kamere", "preuzimanje", "razvoj", "nepostojeca-strana"];
 const kapija = fs.readFileSync(path.join(__dirname, "../../docs/assets/kapija.js"), "utf8");
 const HES = /const HES = "([0-9a-f]{64})"/.exec(kapija)[1];
 const AHES = /const ADMIN_HES = "([0-9a-f]{64})"/.exec(kapija)[1];
@@ -131,6 +132,19 @@ async function dugmad(pg, s) {
       await pg.keyboard.press("Escape");
     });
     await korak(async () => { const z = await pg.$(".zakljucaj-dugme"); if (z) { await z.click(); await cekaj(pg, 500); await skupi(pg, "ljuska"); await pg.keyboard.press("Escape"); } });
+    // „Praznici i događaji“: dodavanje — svaka vrsta, prazna forma (poruke provere), pa unos i detalji dana
+    await pg.goto(BAZA + "praznici"); await cekaj(pg, 1500);
+    for (const v of ["kriticna_masa", "biciklisticki", "grad", "drzavni", "podaci"]) {
+      await korak(async () => {
+        await pg.click("#dg-dodaj"); await cekaj(pg, 300);
+        await pg.click(`[data-vrsta="${v}"]`); await cekaj(pg, 300);
+        await pg.fill(".dg-forma [name=naziv]", ""); await pg.click(".dg-forma button[type=submit]"); await cekaj(pg, 200);
+        await skupi(pg, "praznici");
+        await pg.fill(".dg-forma [name=naziv]", "Probni unos"); await pg.fill(".dg-forma [name=kreirao]", "Test");
+        await pg.click(".dg-forma button[type=submit]"); await cekaj(pg, 600);
+        await skupi(pg, "praznici"); await pg.keyboard.press("Escape");
+      });
+    }
     await ctx.close();
   }
   // kapija (bez ulaza), pogrešna lozinka, neispravan privremeni link; admin forma
