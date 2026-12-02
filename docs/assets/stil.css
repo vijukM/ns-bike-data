@@ -1978,3 +1978,19 @@ body.ima-cestice .ljuska { position: relative; z-index: 1; }
   .grupa-kontrola { max-width: 100%; min-width: 0; }
   .segment { max-width: 100%; flex-wrap: wrap; }
 }
+
+/* O projektu: kartica autora (preko cele širine, pre izvora) */
+.autor { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 22px; }
+.autor-znak { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.autor-znak .ik { width: 26px; height: 26px; }
+.autor-tekst { flex: 1; min-width: 0; }
+.autor-tekst h2 { margin: 2px 0 2px; }
+.autor-tekst p { margin: 0 0 4px; }
+.autor-zvanje { font-weight: 500; color: var(--t-base); }
+.autor-opis { margin-top: 10px !important; color: var(--t-muted); max-width: 760px; }
+.autor-kontakt { flex: none; align-self: center; gap: 8px; }
+@media (max-width: 720px) {
+  .autor { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; }
+  .autor-znak { width: 42px; height: 42px; border-radius: 12px; }
+  .autor-kontakt { grid-column: 2; justify-self: start; }
+}

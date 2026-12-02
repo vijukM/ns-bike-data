@@ -1,16 +1,26 @@
 {
- "generisano_utc": "2026-11-25T10:14Z",
+ "generisano_utc": "2026-12-02T08:16Z",
  "opis": "Istorija verzija aplikacije (iz git commit-ova; python -m sajt.verzije).",
  "verzije": [
   {
+   "verzija": "1.2.05",
+   "datum": "2026-12-02T09:16",
+   "naslov": "Autor na strani O projektu",
+   "stavke": [
+    "kartica „Autor · master rad“ sa imenom, zvanjem, fakultetom i smerom",
+    "kontakt info@nasicu.rs, prevod na engleski"
+   ],
+   "commit": null
+  },
+  {
    "verzija": "1.2.04",
-   "datum": "2026-11-25T11:14",
+   "datum": "2026-11-25T11:15",
    "naslov": "Čitanje bez podataka posle ponovnog pokretanja izvora",
    "stavke": [
     "čitanje u kome su svi brojači „danas 0, juče 0“ (UGZINS 24. 11.) ne računa se kao dan sa nulom",
     "Danas uživo i dalje prikazuje poslednji dan sa podacima i poruku da izvor stoji"
    ],
-   "commit": null
+   "commit": "9274b7f"
   },
   {
    "verzija": "1.2.03",
