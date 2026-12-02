@@ -973,7 +973,18 @@ const MAPA = (() => {
       vidljive = skup;
       for (const r of s.serije) osveziPin(r.serija);
     }
-    document.addEventListener("tema", () => spremna.then(boje));
+    // promena teme (svetla ↔ tamna) menja i mapu: svetla → vektorska „Belo – crno“, tamna → vektorska „Tamno plavo – belo“
+    // (događaj „tema“ stiže i kad se menja samo boja naglaska — tada mapa ostaje ista)
+    let temaMape = document.documentElement.dataset.theme;
+    document.addEventListener("tema", () => spremna.then(async () => {
+      const t = document.documentElement.dataset.theme;
+      if (t !== temaMape) {
+        temaMape = t;
+        const v = t === "light" ? "bela" : "plava";
+        if (izbor !== v) { await postaviPodlogu(v); return; }
+      }
+      boje();
+    }));
     prikaziStanje();
     return { mapa: m, prikaziStanje, prikaziSat, prikaziVrednosti, fokus, izaberi: (x, leti) => fokus(x, { leti, skok: true }), filtriraj, stazeSpremne, TIPOVI_STAZA };
   }

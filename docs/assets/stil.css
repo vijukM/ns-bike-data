@@ -438,7 +438,9 @@ table.tabela { border-collapse: collapse; width: 100%; font-size: 13px; }
 .pojava.vidljivo { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .pojava { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
-footer.podnozje { color: var(--t-light); font-size: 12px; padding: 8px 28px 32px; max-width: 1320px; margin: 0 auto; }
+footer.podnozje { color: var(--t-light); font-size: 12px; padding: 8px 28px 32px; max-width: 1320px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+footer.podnozje a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* odzivnost */
 @media (max-width: 1180px) {
@@ -563,7 +565,7 @@ footer.podnozje { color: var(--t-light); font-size: 12px; padding: 8px 28px 32px
 .mreza-2, .mreza-3-2 { gap: 16px; }
 .kpi-mreza { gap: 14px; }
 .kartica { padding: 18px; }
-footer.podnozje { max-width: 1680px; padding: 8px 22px 28px; }
+footer.podnozje { max-width: 1680px; padding: 14px 22px 28px; }
 @media (max-width: 640px) { .sadrzaj { padding: 16px 12px 32px; gap: 12px; } }
 .kartica-glava { flex-wrap: nowrap; }
 .kartica-glava > div:first-child { flex: 1 1 auto; min-width: 0; }
