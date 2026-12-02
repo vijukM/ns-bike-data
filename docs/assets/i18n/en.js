@@ -1041,6 +1041,11 @@ window.PREVOD_EN = {
 
 // ================================================================ o projektu
 "Projekat · master rad · FTN Novi Sad": "Project · master's thesis · FTN Novi Sad",
+"Autor · master rad": "Author · master's thesis",
+"Miloš Vijuk": "Miloš Vijuk",
+"Diplomirani inženjer elektrotehnike i računarstva": "Bachelor of Science in Electrical and Computer Engineering",
+"Fakultet tehničkih nauka, Univerzitet u Novom Sadu · smer Računarstvo i automatika, usmerenje Primenjene računarske nauke i informatika": "Faculty of Technical Sciences, University of Novi Sad · Computing and Control Engineering, module Applied Computer Science and Informatics",
+"NaSicu je nastao kao master rad: automatsko prikupljanje podataka sa brojača biciklista i drumskog saobraćaja u Novom Sadu, čišćenje istorije od {0}. godine, model prognoze broja biciklista i ovaj sajt.": "NaSicu was created as a master's thesis: automatic collection of data from bicycle and road traffic counters in Novi Sad, cleaning of the history since {0}, a model forecasting the number of cyclists, and this website.",
 "Izvori": "Sources",
 "Odakle su podaci": "Where the data comes from",
 "Podatak": "Data",
