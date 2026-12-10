@@ -2018,5 +2018,10 @@ window.PREVOD_EN = {
 "u poslednjih {0} dana model ima samo {1} sati sa podacima (brojači nisu slali podatke)": "in the last {0} days the model has only {1} of hours with data (the counters were not sending data)",
 "Izvor (UGZINS) nije slao nove podatke od {0} u {1} h do {2} u {3} h i od {4} u {5} h do {6} u {7} h. Brojači su sve vreme brojali: dan pred povratak i dan povratka imaju dnevni zbir iz „juče“, a dani između ostaju prazni.": "The source (UGZINS) did not send new data from {0} at {1}:00 to {2} at {3}:00 and from {4} at {5}:00 to {6} at {7}:00. The counters kept counting the whole time: the day before the recovery and the day of the recovery have the daily total from “yesterday”, while the days in between stay empty.",
 "malo podataka u poslednjih 30 dana": "little data in the last 30 days",
+"Neuspeli pokušaji": "Failed attempts",
+"{0} · brza": "{0} · fast",
+"{0} · auto": "{0} · auto",
+"{0} · direktno": "{0} · direct",
+"{0} · pregledac": "{0} · browser",
 "__kraj__": ""
 };

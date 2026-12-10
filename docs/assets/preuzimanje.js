@@ -137,7 +137,7 @@
         ${red("Redova", `${c.n} / ${C.redova}`)}${red("Brojača „normalno“", c.normalno == null ? "—" : `${c.normalno} / ${c.n}`)}
         ${red("Izbrojano od prethodnog", c.bicikala == null ? "—" : NS.broj(c.bicikala))}
         ${red("Fajl", `<span class="mono ct-fajl">podaci/biciklisti/${d.datum.replace(/-/g, "/")}/${c.f}.csv</span>`)}</div>`).join("") || `<p class="sitno">${s.p.includes("nema") ? "Za ovaj sat nema sačuvanog čitanja." : "Čitanje za ovaj sat još nije stiglo (očekuje se u XX:02)."}</p>`}
-      ${s.g.length ? `<div class="ct-greske"><span class="eyebrow">Neuspeli pokušaji</span>${s.g.map((g) => `<div class="ct-greska"><b>${g.t}${g.metod ? ` · ${g.metod}` : ""}</b><span>${String(g.opis || "").replace(/</g, "&lt;")}</span></div>`).join("")}</div>` : ""}`;
+      ${s.g.length ? `<div class="ct-greske"><span class="eyebrow">Neuspeli pokušaji</span>${s.g.map((g) => `<div class="ct-greska"><b>${g.t}${g.metod ? ` · ${g.metod}` : ""}</b><span translate="no">${String(g.opis || "").replace(/</g, "&lt;")}</span></div>`).join("")}</div>` : ""}`;
   }
   function tabela() {
     const redovi = dani().flatMap((d) => d.sati.filter((s) => s.p.length || s.napomena).map((s) => ({ d, s })));
