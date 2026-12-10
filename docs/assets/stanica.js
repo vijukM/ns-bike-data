@@ -282,7 +282,7 @@ function izabraniDan(s, r, d, p) {
         (stanje.pr ? ` · prognoza za ceo dan oko <b>${NS.broj(Math.round(zbir(stanje.pr.pred)))}</b>` : "")
       : ok.length === n ? `ukupno <b>${NS.broj(z)}</b> biciklista`
         : ok.length ? `<span style="color:var(--warning)" title="${opisRazloga(sati.find((x) => x.v == null).kod)}">nepotpun dan (${ok.length}/${n} h)</span> · izbrojano <b>${NS.broj(z)}</b>`
-          : `<span style="color:var(--warning)">nema podataka</span> — ${opisRazloga(sati[0].kod)}`;
+          : `<span style="color:var(--warning)">nema podataka</span> — <span>${opisRazloga(sati[0].kod)}</span>`;
     document.getElementById("dan-leg-pr").hidden = !stanje.pr;
     if (graf) graf.osvezi(); else crtaj();
     if (skroluj) document.getElementById("izabrani-dan").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -310,7 +310,7 @@ function izabraniDan(s, r, d, p) {
         tooltip: { ...NS.osnova(b).tooltip, axisPointer: { type: "shadow", shadowStyle: { color: b.mreza, opacity: 0.5 } }, formatter: (q) => {
           const i = q[0].dataIndex, o = sati[i];
           return `<b>${o.oznaka}</b><br>` + (o.kod === "buduce" ? `<span style="color:${b["ink-3"]}">još nije izbrojano</span>`
-            : o.v == null ? `<span style="color:${b.warning}">nema podataka</span> — ${opisRazloga(o.kod)}` : `biciklista: <b>${NS.broj(o.v)}</b>`) +
+            : o.v == null ? `<span style="color:${b.warning}">nema podataka</span> — <span>${opisRazloga(o.kod)}</span>` : `biciklista: <b>${NS.broj(o.v)}</b>`) +
             (pr && pr.pred[i] != null ? `<br>prognoza: <b>${NS.broj(Math.round(pr.pred[i]))}</b> <span style="color:${b["ink-3"]}">(${NS.broj(Math.round(pr.q10[i]))}–${NS.broj(Math.round(pr.q90[i]))})</span>` : "") +
             (pros && pros[i] != null ? `<br><span style="color:${b["ink-3"]}">prosečan ${NS.DANI[NS.danUNedelji(stanje.iso)]}: ${NS.broj(Math.round(pros[i]))}</span>` : "") +
             (o.temp != null ? `<br>temperatura: ${NS.dec(o.temp)} °C` : "") + (o.pad != null ? `<br>padavine: ${NS.dec(o.pad)} mm` : "");
