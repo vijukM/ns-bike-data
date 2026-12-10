@@ -102,7 +102,21 @@ const KAPIJA = (() => {
     el.id = id; el.className = "cestice"; el.setAttribute("aria-hidden", "true");
     document.body.prepend(el);
     ucitajCestice().then(() => { if (el.isConnected) particlesJS(id, konfigCestica()); }).catch(() => {});
+    // promena teme dok su čestice na ekranu: nova boja tačaka i linija na mestu (bez ponovnog pokretanja)
+    const rgb = (h) => ({ r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16) });
+    const posmatrac = new MutationObserver(() => {
+      try {
+        const pj = (window.pJSDom || []).find((x) => x.pJS.canvas.el.parentNode === el);
+        if (!pj) return;
+        const k = konfigCestica().particles, P = pj.pJS.particles, boja = { value: k.color.value, rgb: rgb(k.color.value) };
+        P.color = boja; P.opacity.value = k.opacity.value;
+        Object.assign(P.line_linked, { color: k.line_linked.color, color_rgb_line: boja.rgb, opacity: k.line_linked.opacity });
+        P.array.forEach((c) => { c.color = boja; c.opacity = k.opacity.value; });
+      } catch (e) { /* */ }
+    });
+    posmatrac.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
+      posmatrac.disconnect();
       try {
         const ostali = (window.pJSDom || []).filter((x) => x.pJS.canvas.el.parentNode !== el);
         (window.pJSDom || []).filter((x) => !ostali.includes(x)).forEach((x) => x.pJS.fn.vendors.destroypJS());

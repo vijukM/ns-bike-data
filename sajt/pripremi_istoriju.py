@@ -198,9 +198,13 @@ def ucitaj_nova_citanja(koren: Path = PODACI_NOVI) -> pd.DataFrame:
     return out.drop_duplicates(["stanica_id", "ts"], keep="last")
 
 
+STANJA_RADI = (1, 6)                                   # state iz feed-a: 1 normalno, 6 „Nema saobraćaja“ (brojač radi)
+
+
 def juce_iz_citanja(koren: Path = PODACI_NOVI) -> pd.DataFrame:
     """Zbir celog prethodnog dana po seriji iz polja „juče“ čitanja (brojač ga šalje sam; datum_brojaca − 1 dan).
-    Važi samo čitanje u kome svi smerovi serije rade normalno (state 1); zbir 0 se ne uzima (brojač nije brojao)."""
+    Važi samo čitanje u kome svi smerovi serije rade: state 1 (normalno) ili 6 („Nema saobraćaja“ — noću obično, a
+    „juče“ je isto); zbir 0 se ne uzima (brojač nije brojao)."""
     fajlovi = sorted(koren.glob("[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9].csv"))
     if not fajlovi:
         return pd.DataFrame(columns=["stanica_id", "datum", "juce"])
@@ -209,7 +213,7 @@ def juce_iz_citanja(koren: Path = PODACI_NOVI) -> pd.DataFrame:
     c = c.dropna(subset=["juce", "datum_brojaca"])
     smerova = c.groupby("serija")["direction"].nunique()
     g = c.groupby(["serija", "vreme_citanja_utc", "datum_brojaca"]).agg(
-        juce=("juce", "sum"), n=("juce", "size"), ok=("state", lambda x: bool((x == 1).all()))).reset_index()
+        juce=("juce", "sum"), n=("juce", "size"), ok=("state", lambda x: bool(x.isin(STANJA_RADI).all()))).reset_index()
     g = g[g["ok"] & (g["n"] == g["serija"].map(smerova))]
     g["datum"] = (pd.to_datetime(g["datum_brojaca"]) - pd.Timedelta(days=1)).dt.date
     j = g.groupby(["serija", "datum"])["juce"].median().reset_index().rename(columns={"serija": "stanica_id"})
@@ -643,6 +647,12 @@ def pripremi(master: Path, meteo: Path, feed_csv: Path, izlaz: Path = IZLAZ, nov
         sa_podatkom |= set(juce.loc[juce["juce"].notna(), "datum"])     # dnevni zbir „juče“ je podatak
     rupa = sorted(x for x in dani["datum"] if x > ISTORIJA_DO and (x not in sa_redom or x not in sa_podatkom))
     rupa_s = set(rupa)
+    # dani kad izvor stoji samo DEO dana (20. 11. 2026. od 17 h, 2. 12. od 3 h, 9. 12. do 8 h): bar jedan sat bez
+    # validne vrednosti ni za jedan brojač. Serija koja takav dan nije dopunila ni iz „juče“ ga ne računa u udeo
+    # kompletnih dana ni u „30 dana“ — to nije kvar brojača (isto kao „nije preuzeto“).
+    sati_grada = posle[posle["y_A"].notna()].groupby("datum")["ts"].nunique()
+    izvor_stoji = {x for x, n in zip(dani["datum"], dani["sati"])
+                   if ISTORIJA_DO < x <= DO and x not in rupa_s and sati_grada.get(x, 0) < n}
     for s in serije:
         ds = d[d["stanica_id"] == s].set_index("datum").reindex(dani["datum"])
         prvi = ds["redova"].first_valid_index()
@@ -767,8 +777,10 @@ def pripremi(master: Path, meteo: Path, feed_csv: Path, izlaz: Path = IZLAZ, nov
         ds = d[d["stanica_id"] == s]
         validni = ds[ds["validnih"] > 0]["datum"]
         prvi_dan = ds["datum"].min()
-        ukupno_dana = (DO - prvi_dan).days + 1 - sum(1 for x in rupa if x >= prvi_dan)   # bez dana „nije preuzeto“
         kompl = ds[ds["kompletan"]]
+        izvor_nekompl = izvor_stoji - set(kompl["datum"])                 # izvor stajao, a dan nije dopunjen
+        ukupno_dana = ((DO - prvi_dan).days + 1 - sum(1 for x in rupa if x >= prvi_dan)   # bez dana „nije preuzeto“
+                       - sum(1 for x in izvor_nekompl if x >= prvi_dan))
         p12 = kompl[kompl["datum"] >= poslednji_12m]["zbir"]
         od30 = date.fromordinal(DO.toordinal() - DANA_STANJE + 1)
         if s in NEISPRAVNE and NEISPRAVNE[s][1] is not None and not neispravan_do(s, DO):
@@ -776,7 +788,8 @@ def pripremi(master: Path, meteo: Path, feed_csv: Path, izlaz: Path = IZLAZ, nov
             od30 = max(od30, date.fromordinal(NEISPRAVNE[s][1].tz_localize("UTC").tz_convert(TZ).date().toordinal() + 1))
         d30 = ds[ds["datum"] >= od30]
         k30, v30 = int(d30["kompletan"].sum()), int(d30["validnih"].sum())
-        dana30 = (DO - od30).days + 1 - sum(1 for x in rupa if x >= od30)  # bez dana „nije preuzeto“
+        dana30 = ((DO - od30).days + 1 - sum(1 for x in rupa if x >= od30)  # bez dana „nije preuzeto“
+                  - sum(1 for x in izvor_nekompl if x >= od30))                 # i bez nedopunjenih dana prekida izvora
         napomena = None
         if neispravan_do(s, DO):
             napomena = NEISPRAVNE[s][3]

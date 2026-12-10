@@ -419,3 +419,43 @@ def test_izvor_stoji_dani_nisu_kvar_brojaca(tmp_path):
         assert _dan(izlaz, "15a", date(2026, 9, 4))[2] == pi.KOD["nije_preuzeto"]
     finally:
         pi.DO = pi.ISTORIJA_DO
+
+
+def test_izvor_stoji_deo_dana_i_juce_uz_stanje_6(tmp_path):
+    """Izvor stoji samo deo dana (3. 9. od 17 h): dan nije kvar brojača — ne ulazi u „30 dana“. Dan kome fale jutarnji
+    sati (5. 9. do 8 h) dopuni se iz „juče“ i kad je u čitanju stanje 6 („Nema saobraćaja“, noću obično)."""
+    m = _master("15a", date(2026, 7, 20), date(2026, 8, 31), 1.0)
+    m.to_parquet(tmp_path / "master.parquet")
+    dani = pd.date_range("2026-07-19", "2026-09-07", freq="D")
+    w = pd.DataFrame([(d.strftime("%Y-%m-%d"), f"{h:02d}:00") for d in dani for h in range(1, 25)], columns=["Datum", "Cas"])
+    w["temperatura"], w["padavine"], w["sneg_N"], w["is_holiday"] = 10.0, 0.0, 0.0, 0
+    w.to_parquet(tmp_path / "meteo.parquet")
+    pd.DataFrame({"serija": ["15a"], "locationID": ["15NSaPS Vojvodjanska"], "direction": [14], "directionDesc": ["C-D (b)"],
+                  "lat": [45.246], "lon": [19.84]}).to_csv(tmp_path / "feed.csv", index=False)
+    novi = tmp_path / "citanja"
+    (novi / "2026" / "09" / "06").mkdir(parents=True)
+    d0 = pi.lokalni_dani(date(2026, 9, 1), date(2026, 9, 5))
+    redovi = []
+    for _, r in d0.iterrows():
+        for i, t in enumerate(pd.date_range(r["pocetak_utc"], periods=24, freq="h")):
+            ok = not ((r["datum"] == date(2026, 9, 3) and i >= 17) or (r["datum"] == date(2026, 9, 5) and i < 8))
+            redovi.append(("15a", t + pd.Timedelta(hours=1), 3.0 if ok else np.nan, "ok" if ok else "nema_citanja"))
+    s = pd.DataFrame(redovi, columns=["stanica_id", "ts_utc", "y_A", "razlog_A"])
+    s["ts_utc"] = s["ts_utc"].dt.tz_localize("UTC")
+    s.to_parquet(novi / "2026" / "09" / "satno_2026-09.parquet")
+    pd.DataFrame({"vreme_citanja_utc": ["2026-09-05T23:02:00Z"], "serija": ["15a"], "direction": [14],
+                  "datum_brojaca": ["2026-09-06"], "juce": [80], "state": [6]}
+                 ).to_csv(novi / "2026" / "09" / "06" / "0102.csv", index=False)
+    izlaz = tmp_path / "istorija"
+    pi.pripremi(tmp_path / "master.parquet", tmp_path / "meteo.parquet", tmp_path / "feed.csv", izlaz,
+                novi=novi, vreme_novo=tmp_path / "nema_vremena")
+    try:
+        st = json.loads((izlaz / "stanice.json").read_text())
+        assert st["period"]["do"] == "2026-09-05" and st["nije_preuzeto"] == []
+        r = st["serije"][0]
+        assert r["stanje"] == "radi" and r["dana_iz_juce"] == 1
+        assert r["kompletnih_30d"] == r["dana_30d"] == 29                  # 7. 8. – 5. 9. bez 3. 9.
+        assert _dan(izlaz, "15a", date(2026, 9, 5))[0] == 80              # dopunjen iz „juče“ (stanje 6)
+        assert _dan(izlaz, "15a", date(2026, 9, 3))[0] is None            # deo dana bez podataka: nema zbira
+    finally:
+        pi.DO = pi.ISTORIJA_DO

@@ -2009,5 +2009,14 @@ window.PREVOD_EN = {
 "Prethodna strana": "Previous page",
 "Sledeća strana": "Next page",
 "Izaberi biciklistu": "Choose a cyclist",
+"Za ovaj dan nema podataka — podaci tada nisu preuzeti (rupa za ceo grad).": "There is no data for this day — the data was not collected at that time (a gap for the whole city).",
+"podaci tada nisu preuzeti (rupa za ceo grad)": "the data was not collected at that time (a gap for the whole city)",
+"nije preuzeto — rupa u podacima za ceo grad": "not collected — a gap in the data for the whole city",
+"Od {0} do {1} podaci nisu preuzeti (sajt tada nije čitao brojače).": "From {0} to {1} the data was not collected (the site was not reading the counters at that time).",
+"Dani bez podataka za ceo grad (i delovi dana kad izvor stoji) ne računaju se kao kvar brojača.": "Days without data for the whole city (and parts of days when the source is stalled) are not counted as counter failures.",
+"manje pouzdano: u poslednjih {0} dana model ima samo {1} sati sa podacima (brojači nisu slali podatke)": "less reliable: in the last {0} days the model has only {1} of hours with data (the counters were not sending data)",
+"u poslednjih {0} dana model ima samo {1} sati sa podacima (brojači nisu slali podatke)": "in the last {0} days the model has only {1} of hours with data (the counters were not sending data)",
+"Izvor (UGZINS) nije slao nove podatke od {0} u {1} h do {2} u {3} h i od {4} u {5} h do {6} u {7} h. Brojači su sve vreme brojali: dan pred povratak i dan povratka imaju dnevni zbir iz „juče“, a dani između ostaju prazni.": "The source (UGZINS) did not send new data from {0} at {1}:00 to {2} at {3}:00 and from {4} at {5}:00 to {6} at {7}:00. The counters kept counting the whole time: the day before the recovery and the day of the recovery have the daily total from “yesterday”, while the days in between stay empty.",
+"malo podataka u poslednjih 30 dana": "little data in the last 30 days",
 "__kraj__": ""
 };

@@ -33,7 +33,7 @@
   const TIP_OPIS = { radni: "radni dan", subota: "subota", nedelja: "nedelja", praznik: "praznik" };
   const poSerijama = Object.fromEntries(s.serije.map((r) => [r.serija, r]));
 
-  const RUPA = "brojači tada nisu čitani (rupa 1. 9. – 7. 10. 2026.)";
+  const RUPA = "podaci tada nisu preuzeti (rupa za ceo grad)";
   const rupa = (iso) => iso >= "2026-09-01" && iso <= "2026-10-07";
   const danasNap = () => {
     if (!D) return "dan je u toku";

@@ -63,7 +63,7 @@ function glava(s, r, d) {
   document.getElementById("k-stanje").innerHTML = `<span class="znacka tacka z-${r.stanje}" style="font-size:15px;padding:6px 14px">${s.stanja[r.stanje]}</span>`;
   LJ.brojanje(document.getElementById("k-period"), godina, (x) => `${NS.dec(x)}<sup>god.</sup>`);
   const upoz = [];
-  // dani „nije preuzeto“ (1. 9. – 7. 10. 2026.) ne ulaze ni u nepotpune ni u ukupan broj dana
+  // dani „nije preuzeto“ (stanice.json nije_preuzeto) ne ulaze ni u nepotpune ni u ukupan broj dana
   if (r.van_grada) upoz.push(`<div class="upozorenje">${LJ.ik("alert")}<span><b>Ne ulazi u gradsku statistiku</b> — ${r.van_grada}.
     Podaci ove stanice se prikazuju ovde, ali ne ulaze u zbir grada, rekorde ni ritam grada; stanje je „delimično radi“.</span></div>`);
   else if (r.napomena) upoz.push(`<div class="upozorenje">${LJ.ik("alert")}<span><b>${r.napomena}</b>. Ti sati su sivi i ne ulaze u gradske zbirove.</span></div>`);
@@ -255,7 +255,7 @@ function izabraniDan(s, r, d, p) {
     });
   }
 
-  const opisRazloga = (kod) => (kod === "rupa" ? "brojači tada nisu čitani (rupa 1. 9. – 7. 10. 2026.)" : NS.razlog(kod));
+  const opisRazloga = (kod) => (kod === "rupa" ? "podaci tada nisu preuzeti (rupa za ceo grad)" : NS.razlog(kod));
   async function izaberi(iso, skroluj) {
     const [D, P] = await izvori;
     if (D && D.datum > poslednji) { poslednji = D.datum; datumEl.max = poslednji; }

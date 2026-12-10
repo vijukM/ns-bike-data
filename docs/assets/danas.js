@@ -231,7 +231,7 @@
         return;
       }
       ob.classList.toggle("skriveno", !prazan(D.datum));
-      ob.textContent = "Za ovaj dan nema podataka — brojači tada nisu čitani (1. 9. – 7. 10. 2026.).";
+      ob.textContent = "Za ovaj dan nema podataka — podaci tada nisu preuzeti (rupa za ceo grad).";
       return;
     }
     document.getElementById("danas-naslov").innerHTML = "Danas <em>uživo</em>";
