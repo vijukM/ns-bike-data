@@ -46,6 +46,13 @@ const NS = (() => {
     return out;
   }
 
+  /** razlog „manje pouzdano“ iz prognoze (izdaj.py) → tekst za posetioca */
+  const razlogPrognoze = (r) => String(r || "").split("; ").filter(Boolean).map((x) => {
+    const m = /^enkoder: (\d+) %/.exec(x);
+    if (m) return `u poslednjih 7 dana model ima samo ${m[1]} % sati sa podacima (brojači nisu slali podatke)`;
+    if (/^skala:/.test(x)) return "malo podataka u poslednjih 30 dana";
+    return x;
+  }).join("; ");
   /** Prognoza za jednu seriju i dan (data/prognoza_biciklista.json; sati su u konvenciji modela, UTC+1) → 24 lokalna sata
       { pred, q10, q90 }; leti se pomera za sat (00 h dolazi iz prethodnog dana). null ako nema prognoze. */
   function prognozaLokalno(P, serija, iso) {
@@ -63,7 +70,7 @@ const NS = (() => {
         pred[h] = v; q10[h] = x.q10[k]; q90[h] = x.q90[k];
       });
     }
-    return { pred, q10, q90, nepouzdano: st[iso].nepouzdano, razlog: st[iso].razlog_nepouzdano };
+    return { pred, q10, q90, nepouzdano: st[iso].nepouzdano, razlog: razlogPrognoze(st[iso].razlog_nepouzdano) };
   }
 
   // ---------------------------------------------------------------- podaci

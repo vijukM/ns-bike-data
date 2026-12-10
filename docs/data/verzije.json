@@ -1,7 +1,28 @@
 {
- "generisano_utc": "2026-12-02T10:16Z",
+ "generisano_utc": "2026-12-10T08:12Z",
  "opis": "Istorija verzija aplikacije (iz git commit-ova; python -m sajt.verzije).",
  "verzije": [
+  {
+   "verzija": "1.3.02",
+   "datum": "2026-12-10T09:12",
+   "naslov": "Prevod: greške čitanja i razlog sata bez podatka",
+   "stavke": [
+    "Opis greške čitanja ostaje izvorni zapis (translate=\"no\"); prevedeni „Neuspeli pokušaji“ i metod čitanja",
+    "Razlog sata bez podatka na stanici se prevodi kao celina"
+   ],
+   "commit": null
+  },
+  {
+   "verzija": "1.3.01",
+   "datum": "2026-12-10T08:54",
+   "naslov": "Prekid izvora: ispravna istorija i stanja brojača, admin bez podnožja",
+   "stavke": [
+    "Dnevni zbir iz „juče“ važi i uz stanje „Nema saobraćaja“; dani kad izvor stoji deo dana nisu kvar brojača",
+    "Opšti tekst za rupe u podacima i čitljiv razlog „manje pouzdano“ u prognozi",
+    "Admin strane bez podnožja; čestice menjaju boju sa temom"
+   ],
+   "commit": "940b716"
+  },
   {
    "verzija": "1.3.00",
    "datum": "2026-12-02T11:16",
@@ -11,7 +32,7 @@
     "prikazi mesec, godina i spisak, pretraga, detalji dana, preuzimanje .ics",
     "dodavanje događaja (za sada lokalno u pregledaču), strana otvorena bez lozinke"
    ],
-   "commit": null
+   "commit": "a344f02"
   },
   {
    "verzija": "1.2.06",
