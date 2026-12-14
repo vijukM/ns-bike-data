@@ -39,3 +39,4 @@ datum,prozor,n,RMSE,MAE,bias,WAPE_%,pokrivenost_%,RMSE_naive,MAE_naive,neobicne_
 2026-12-10,glavni,460,9.164,6.329,4.201,90.141,39.13,,,,False
 2026-12-11,glavni,591,6.739,4.535,-1.646,28.647,81.726,,,50b,False
 2026-12-12,glavni,1101,7.587,4.6,-1.256,31.438,77.748,,,15a 23a 25a 27b 28 29a 30b 31b 36a 39b 40a 45a,True
+2026-12-13,glavni,1104,5.722,3.81,-0.386,30.212,75.362,,,15a 25a 36a 36b 38b 45a 46b 51b,True
