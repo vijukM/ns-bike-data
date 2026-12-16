@@ -1334,3 +1334,5 @@ pocetak_utc,kraj_utc,okidac,metod,ishod,fajl
 2026-12-15T22:02:37Z,2026-12-15T22:02:39Z,cron-job.org,brza,procitano,2026/12/15/2302
 2026-12-15T23:02:44Z,2026-12-15T23:02:46Z,cron-job.org,brza,greska,
 2026-12-15T23:03:18Z,2026-12-15T23:08:19Z,cron-job.org,auto,greska,
+2026-12-16T00:02:35Z,2026-12-16T00:02:38Z,cron-job.org,brza,greska,
+2026-12-16T00:03:02Z,2026-12-16T00:08:18Z,cron-job.org,auto,greska,
