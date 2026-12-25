@@ -1,123 +1,123 @@
 izvor,promenljiva,horizont,n,MAE,RMSE,bias,dana,od,do
-met_norway,brzina_vetra,0–24 h,5776,2.708,3.62,2.0,65,2026-10-14,2026-12-23
-met_norway,brzina_vetra,24–48 h,5680,2.941,3.97,2.048,64,2026-10-15,2026-12-23
-met_norway,brzina_vetra,48+ h,2607,3.275,4.367,1.939,63,2026-10-16,2026-12-23
-met_norway,oblacnost,0–24 h,5776,13.896,26.385,-3.634,65,2026-10-14,2026-12-23
-met_norway,oblacnost,24–48 h,5680,17.59,31.168,-6.154,64,2026-10-15,2026-12-23
-met_norway,oblacnost,48+ h,2607,21.51,35.994,-9.084,63,2026-10-16,2026-12-23
-met_norway,padavine,0–24 h,5776,0.119,0.392,-0.029,65,2026-10-14,2026-12-23
-met_norway,padavine,24–48 h,5680,0.127,0.443,-0.037,64,2026-10-15,2026-12-23
-met_norway,padavine,48+ h,2607,0.14,0.471,-0.022,63,2026-10-16,2026-12-23
-met_norway,temperatura,0–24 h,5776,0.732,0.991,-0.074,65,2026-10-14,2026-12-23
-met_norway,temperatura,24–48 h,5680,0.903,1.235,-0.016,64,2026-10-15,2026-12-23
-met_norway,temperatura,48+ h,2607,1.031,1.447,0.029,63,2026-10-16,2026-12-23
-met_norway,vlaznost,0–24 h,5776,4.583,6.379,-1.213,65,2026-10-14,2026-12-23
-met_norway,vlaznost,24–48 h,5680,5.921,8.185,-2.252,64,2026-10-15,2026-12-23
-met_norway,vlaznost,48+ h,2607,6.675,9.165,-2.417,63,2026-10-16,2026-12-23
-open_meteo_best_match (ulaz modela),brzina_vetra,0–24 h,5739,2.76,3.695,1.159,65,2026-10-14,2026-12-23
-open_meteo_best_match (ulaz modela),brzina_vetra,24–48 h,5646,3.052,4.036,1.239,64,2026-10-15,2026-12-23
-open_meteo_best_match (ulaz modela),brzina_vetra,48+ h,3014,2.912,3.984,0.306,61,2026-10-16,2026-12-23
-open_meteo_best_match (ulaz modela),insolacija,0–24 h,5739,18.967,46.832,-3.38,65,2026-10-14,2026-12-23
-open_meteo_best_match (ulaz modela),insolacija,24–48 h,5646,19.891,49.599,-2.712,64,2026-10-15,2026-12-23
-open_meteo_best_match (ulaz modela),insolacija,48+ h,3014,16.732,42.758,4.229,61,2026-10-16,2026-12-23
-open_meteo_best_match (ulaz modela),oblacnost,0–24 h,5739,17.092,32.28,-2.06,65,2026-10-14,2026-12-23
-open_meteo_best_match (ulaz modela),oblacnost,24–48 h,5646,18.413,34.162,-5.797,64,2026-10-15,2026-12-23
-open_meteo_best_match (ulaz modela),oblacnost,48+ h,3014,19.728,34.466,-7.496,61,2026-10-16,2026-12-23
-open_meteo_best_match (ulaz modela),padavine,0–24 h,5739,0.129,0.459,-0.035,65,2026-10-14,2026-12-23
-open_meteo_best_match (ulaz modela),padavine,24–48 h,5646,0.13,0.462,-0.052,64,2026-10-15,2026-12-23
-open_meteo_best_match (ulaz modela),padavine,48+ h,3014,0.151,0.503,-0.029,61,2026-10-16,2026-12-23
-open_meteo_best_match (ulaz modela),temperatura,0–24 h,5739,1.276,1.641,-0.773,65,2026-10-14,2026-12-23
-open_meteo_best_match (ulaz modela),temperatura,24–48 h,5646,1.423,1.809,-0.791,64,2026-10-15,2026-12-23
-open_meteo_best_match (ulaz modela),temperatura,48+ h,3014,1.152,1.582,-0.151,61,2026-10-16,2026-12-23
-open_meteo_best_match (ulaz modela),vlaznost,0–24 h,5739,9.379,12.287,1.602,65,2026-10-14,2026-12-23
-open_meteo_best_match (ulaz modela),vlaznost,24–48 h,5646,9.031,12.011,1.592,64,2026-10-15,2026-12-23
-open_meteo_best_match (ulaz modela),vlaznost,48+ h,3014,7.544,10.26,-1.075,61,2026-10-16,2026-12-23
-open_meteo_ecmwf_ifs025,brzina_vetra,0–24 h,5787,1.982,2.739,-0.577,65,2026-10-14,2026-12-23
-open_meteo_ecmwf_ifs025,brzina_vetra,24–48 h,5696,2.268,3.11,-0.562,64,2026-10-15,2026-12-23
-open_meteo_ecmwf_ifs025,brzina_vetra,48+ h,3000,2.716,3.851,-0.796,61,2026-10-16,2026-12-23
-open_meteo_ecmwf_ifs025,insolacija,0–24 h,5787,14.893,36.184,1.978,65,2026-10-14,2026-12-23
-open_meteo_ecmwf_ifs025,insolacija,24–48 h,5696,17.915,42.013,4.798,64,2026-10-15,2026-12-23
-open_meteo_ecmwf_ifs025,insolacija,48+ h,3000,20.413,46.666,9.167,61,2026-10-16,2026-12-23
-open_meteo_ecmwf_ifs025,oblacnost,0–24 h,5787,14.508,26.403,-4.208,65,2026-10-14,2026-12-23
-open_meteo_ecmwf_ifs025,oblacnost,24–48 h,5696,18.035,30.749,-6.452,64,2026-10-15,2026-12-23
-open_meteo_ecmwf_ifs025,oblacnost,48+ h,3000,20.378,33.266,-9.057,61,2026-10-16,2026-12-23
-open_meteo_ecmwf_ifs025,padavine,0–24 h,5787,0.119,0.354,-0.023,65,2026-10-14,2026-12-23
-open_meteo_ecmwf_ifs025,padavine,24–48 h,5696,0.121,0.389,-0.034,64,2026-10-15,2026-12-23
-open_meteo_ecmwf_ifs025,padavine,48+ h,3000,0.162,0.489,-0.019,61,2026-10-16,2026-12-23
-open_meteo_ecmwf_ifs025,temperatura,0–24 h,5787,0.787,1.027,0.097,65,2026-10-14,2026-12-23
-open_meteo_ecmwf_ifs025,temperatura,24–48 h,5696,0.962,1.281,0.175,64,2026-10-15,2026-12-23
-open_meteo_ecmwf_ifs025,temperatura,48+ h,3000,1.075,1.457,0.261,61,2026-10-16,2026-12-23
-open_meteo_ecmwf_ifs025,vlaznost,0–24 h,5787,4.92,6.562,0.022,65,2026-10-14,2026-12-23
-open_meteo_ecmwf_ifs025,vlaznost,24–48 h,5696,6.097,8.226,-1.237,64,2026-10-15,2026-12-23
-open_meteo_ecmwf_ifs025,vlaznost,48+ h,3000,7.016,9.301,-1.652,61,2026-10-16,2026-12-23
-open_meteo_gfs_seamless,brzina_vetra,0–24 h,5787,2.713,3.629,1.06,65,2026-10-14,2026-12-23
-open_meteo_gfs_seamless,brzina_vetra,24–48 h,5696,2.899,3.895,0.632,64,2026-10-15,2026-12-23
-open_meteo_gfs_seamless,brzina_vetra,48+ h,3000,3.172,4.359,0.38,61,2026-10-16,2026-12-23
-open_meteo_gfs_seamless,insolacija,0–24 h,5787,22.25,55.824,-9.814,65,2026-10-14,2026-12-23
-open_meteo_gfs_seamless,insolacija,24–48 h,5696,23.233,58.028,-7.882,64,2026-10-15,2026-12-23
-open_meteo_gfs_seamless,insolacija,48+ h,3000,26.325,61.547,-6.333,61,2026-10-16,2026-12-23
-open_meteo_gfs_seamless,oblacnost,0–24 h,5787,17.876,33.058,4.778,65,2026-10-14,2026-12-23
-open_meteo_gfs_seamless,oblacnost,24–48 h,5696,19.399,35.151,4.595,64,2026-10-15,2026-12-23
-open_meteo_gfs_seamless,oblacnost,48+ h,3000,20.438,36.697,4.572,61,2026-10-16,2026-12-23
-open_meteo_gfs_seamless,padavine,0–24 h,5787,0.144,0.52,0.005,65,2026-10-14,2026-12-23
-open_meteo_gfs_seamless,padavine,24–48 h,5696,0.136,0.448,-0.016,64,2026-10-15,2026-12-23
-open_meteo_gfs_seamless,padavine,48+ h,3000,0.171,0.545,-0.03,61,2026-10-16,2026-12-23
-open_meteo_gfs_seamless,temperatura,0–24 h,5787,1.592,1.996,1.262,65,2026-10-14,2026-12-23
-open_meteo_gfs_seamless,temperatura,24–48 h,5696,1.817,2.245,1.443,64,2026-10-15,2026-12-23
-open_meteo_gfs_seamless,temperatura,48+ h,3000,1.847,2.276,1.352,61,2026-10-16,2026-12-23
-open_meteo_gfs_seamless,vlaznost,0–24 h,5787,13.905,16.794,-12.96,65,2026-10-14,2026-12-23
-open_meteo_gfs_seamless,vlaznost,24–48 h,5696,14.319,17.438,-13.17,64,2026-10-15,2026-12-23
-open_meteo_gfs_seamless,vlaznost,48+ h,3000,14.369,17.317,-12.576,61,2026-10-16,2026-12-23
-open_meteo_icon_eu,brzina_vetra,0–24 h,5763,2.31,3.184,-0.644,65,2026-10-14,2026-12-23
-open_meteo_icon_eu,brzina_vetra,24–48 h,5672,2.577,3.538,-0.663,64,2026-10-15,2026-12-23
-open_meteo_icon_eu,brzina_vetra,48+ h,2996,2.847,3.827,-0.796,61,2026-10-16,2026-12-23
-open_meteo_icon_eu,insolacija,0–24 h,5763,16.481,40.563,-6.358,65,2026-10-14,2026-12-23
-open_meteo_icon_eu,insolacija,24–48 h,5672,17.412,41.98,-4.95,64,2026-10-15,2026-12-23
-open_meteo_icon_eu,insolacija,48+ h,2996,19.991,45.05,-1.621,61,2026-10-16,2026-12-23
-open_meteo_icon_eu,oblacnost,0–24 h,5763,16.673,28.077,6.797,65,2026-10-14,2026-12-23
-open_meteo_icon_eu,oblacnost,24–48 h,5672,19.053,31.547,5.147,64,2026-10-15,2026-12-23
-open_meteo_icon_eu,oblacnost,48+ h,2996,20.424,33.257,3.429,61,2026-10-16,2026-12-23
-open_meteo_icon_eu,padavine,0–24 h,5763,0.125,0.423,-0.007,65,2026-10-14,2026-12-23
-open_meteo_icon_eu,padavine,24–48 h,5672,0.126,0.419,-0.024,64,2026-10-15,2026-12-23
-open_meteo_icon_eu,padavine,48+ h,2996,0.14,0.459,-0.049,61,2026-10-16,2026-12-23
-open_meteo_icon_eu,temperatura,0–24 h,5763,0.799,1.034,-0.145,65,2026-10-14,2026-12-23
-open_meteo_icon_eu,temperatura,24–48 h,5672,0.919,1.202,-0.083,64,2026-10-15,2026-12-23
-open_meteo_icon_eu,temperatura,48+ h,2996,1.064,1.42,0.083,61,2026-10-16,2026-12-23
-open_meteo_icon_eu,vlaznost,0–24 h,5763,5.423,7.227,1.473,65,2026-10-14,2026-12-23
-open_meteo_icon_eu,vlaznost,24–48 h,5672,5.933,7.773,1.82,64,2026-10-15,2026-12-23
-open_meteo_icon_eu,vlaznost,48+ h,2996,6.464,8.34,1.38,61,2026-10-16,2026-12-23
-open_meteo_meteofrance_seamless,brzina_vetra,0–24 h,5763,4.37,5.619,3.55,65,2026-10-14,2026-12-23
-open_meteo_meteofrance_seamless,brzina_vetra,24–48 h,5672,4.386,5.723,3.136,64,2026-10-15,2026-12-23
-open_meteo_meteofrance_seamless,brzina_vetra,48+ h,2996,4.561,6.103,2.845,61,2026-10-16,2026-12-23
-open_meteo_meteofrance_seamless,insolacija,0–24 h,5763,16.998,42.386,-3.903,65,2026-10-14,2026-12-23
-open_meteo_meteofrance_seamless,insolacija,24–48 h,5672,18.013,44.862,-1.435,64,2026-10-15,2026-12-23
-open_meteo_meteofrance_seamless,insolacija,48+ h,2996,21.054,49.415,1.356,61,2026-10-16,2026-12-23
-open_meteo_meteofrance_seamless,oblacnost,0–24 h,5763,16.281,27.247,1.122,65,2026-10-14,2026-12-23
-open_meteo_meteofrance_seamless,oblacnost,24–48 h,5672,18.022,29.714,-0.77,64,2026-10-15,2026-12-23
-open_meteo_meteofrance_seamless,oblacnost,48+ h,2996,20.639,33.477,-1.583,61,2026-10-16,2026-12-23
-open_meteo_meteofrance_seamless,padavine,0–24 h,5763,0.113,0.353,-0.022,65,2026-10-14,2026-12-23
-open_meteo_meteofrance_seamless,padavine,24–48 h,5672,0.125,0.374,-0.019,64,2026-10-15,2026-12-23
-open_meteo_meteofrance_seamless,padavine,48+ h,2996,0.158,0.458,-0.005,61,2026-10-16,2026-12-23
-open_meteo_meteofrance_seamless,temperatura,0–24 h,5763,1.053,1.357,-0.532,65,2026-10-14,2026-12-23
-open_meteo_meteofrance_seamless,temperatura,24–48 h,5672,1.159,1.512,-0.517,64,2026-10-15,2026-12-23
-open_meteo_meteofrance_seamless,temperatura,48+ h,2996,1.216,1.59,-0.413,61,2026-10-16,2026-12-23
-open_meteo_meteofrance_seamless,vlaznost,0–24 h,5763,6.947,9.138,-0.658,65,2026-10-14,2026-12-23
-open_meteo_meteofrance_seamless,vlaznost,24–48 h,5672,7.722,10.166,-1.013,64,2026-10-15,2026-12-23
-open_meteo_meteofrance_seamless,vlaznost,48+ h,2996,8.711,11.35,-0.994,61,2026-10-16,2026-12-23
-open_meteo_ukmo_seamless,brzina_vetra,0–24 h,5763,2.662,3.453,1.22,65,2026-10-14,2026-12-23
-open_meteo_ukmo_seamless,brzina_vetra,24–48 h,5672,3.142,4.027,1.508,64,2026-10-15,2026-12-23
-open_meteo_ukmo_seamless,brzina_vetra,48+ h,2996,3.594,4.702,1.425,61,2026-10-16,2026-12-23
-open_meteo_ukmo_seamless,insolacija,0–24 h,5763,20.364,48.76,-2.207,65,2026-10-14,2026-12-23
-open_meteo_ukmo_seamless,insolacija,24–48 h,4308,20.715,48.925,-0.071,64,2026-10-15,2026-12-23
-open_meteo_ukmo_seamless,oblacnost,0–24 h,5763,17.972,32.053,1.118,65,2026-10-14,2026-12-23
-open_meteo_ukmo_seamless,oblacnost,24–48 h,5672,20.704,35.354,-2.153,64,2026-10-15,2026-12-23
-open_meteo_ukmo_seamless,oblacnost,48+ h,2996,23.503,38.016,0.284,61,2026-10-16,2026-12-23
-open_meteo_ukmo_seamless,padavine,0–24 h,5763,0.122,0.394,-0.02,65,2026-10-14,2026-12-23
-open_meteo_ukmo_seamless,padavine,24–48 h,5672,0.126,0.4,-0.028,64,2026-10-15,2026-12-23
-open_meteo_ukmo_seamless,padavine,48+ h,2996,0.149,0.463,-0.035,61,2026-10-16,2026-12-23
-open_meteo_ukmo_seamless,temperatura,0–24 h,5763,0.929,1.187,0.182,65,2026-10-14,2026-12-23
-open_meteo_ukmo_seamless,temperatura,24–48 h,5672,1.073,1.379,0.27,64,2026-10-15,2026-12-23
-open_meteo_ukmo_seamless,temperatura,48+ h,2996,1.244,1.564,0.394,61,2026-10-16,2026-12-23
-open_meteo_ukmo_seamless,vlaznost,0–24 h,5763,6.438,8.496,-1.064,65,2026-10-14,2026-12-23
-open_meteo_ukmo_seamless,vlaznost,24–48 h,5672,7.028,9.397,-2.165,64,2026-10-15,2026-12-23
-open_meteo_ukmo_seamless,vlaznost,48+ h,2996,7.97,10.518,-2.096,61,2026-10-16,2026-12-23
+met_norway,brzina_vetra,0–24 h,5872,2.697,3.603,1.969,66,2026-10-14,2026-12-24
+met_norway,brzina_vetra,24–48 h,5776,2.923,3.947,2.01,65,2026-10-15,2026-12-24
+met_norway,brzina_vetra,48+ h,2651,3.256,4.343,1.901,64,2026-10-16,2026-12-24
+met_norway,oblacnost,0–24 h,5872,14.42,27.332,-4.325,66,2026-10-14,2026-12-24
+met_norway,oblacnost,24–48 h,5776,17.932,31.681,-6.686,65,2026-10-15,2026-12-24
+met_norway,oblacnost,48+ h,2651,21.713,36.231,-9.492,64,2026-10-16,2026-12-24
+met_norway,padavine,0–24 h,5872,0.117,0.389,-0.029,66,2026-10-14,2026-12-24
+met_norway,padavine,24–48 h,5776,0.126,0.439,-0.037,65,2026-10-15,2026-12-24
+met_norway,padavine,48+ h,2651,0.139,0.467,-0.021,64,2026-10-16,2026-12-24
+met_norway,temperatura,0–24 h,5872,0.739,1.002,-0.057,66,2026-10-14,2026-12-24
+met_norway,temperatura,24–48 h,5776,0.907,1.239,-0.001,65,2026-10-15,2026-12-24
+met_norway,temperatura,48+ h,2651,1.032,1.447,0.043,64,2026-10-16,2026-12-24
+met_norway,vlaznost,0–24 h,5872,4.662,6.511,-1.348,66,2026-10-14,2026-12-24
+met_norway,vlaznost,24–48 h,5776,5.997,8.304,-2.388,65,2026-10-15,2026-12-24
+met_norway,vlaznost,48+ h,2651,6.731,9.239,-2.544,64,2026-10-16,2026-12-24
+open_meteo_best_match (ulaz modela),brzina_vetra,0–24 h,5816,2.743,3.676,1.143,66,2026-10-14,2026-12-24
+open_meteo_best_match (ulaz modela),brzina_vetra,24–48 h,5737,3.043,4.023,1.198,65,2026-10-15,2026-12-24
+open_meteo_best_match (ulaz modela),brzina_vetra,48+ h,3070,2.907,3.971,0.276,62,2026-10-16,2026-12-24
+open_meteo_best_match (ulaz modela),insolacija,0–24 h,5816,18.849,46.615,-3.386,66,2026-10-14,2026-12-24
+open_meteo_best_match (ulaz modela),insolacija,24–48 h,5737,19.933,49.509,-2.359,65,2026-10-15,2026-12-24
+open_meteo_best_match (ulaz modela),insolacija,48+ h,3070,16.737,42.641,4.391,62,2026-10-16,2026-12-24
+open_meteo_best_match (ulaz modela),oblacnost,0–24 h,5816,17.011,32.269,-2.176,66,2026-10-14,2026-12-24
+open_meteo_best_match (ulaz modela),oblacnost,24–48 h,5737,18.534,34.418,-6.118,65,2026-10-15,2026-12-24
+open_meteo_best_match (ulaz modela),oblacnost,48+ h,3070,19.572,34.333,-7.563,62,2026-10-16,2026-12-24
+open_meteo_best_match (ulaz modela),padavine,0–24 h,5816,0.128,0.456,-0.035,66,2026-10-14,2026-12-24
+open_meteo_best_match (ulaz modela),padavine,24–48 h,5737,0.129,0.459,-0.051,65,2026-10-15,2026-12-24
+open_meteo_best_match (ulaz modela),padavine,48+ h,3070,0.149,0.499,-0.027,62,2026-10-16,2026-12-24
+open_meteo_best_match (ulaz modela),temperatura,0–24 h,5816,1.271,1.635,-0.763,66,2026-10-14,2026-12-24
+open_meteo_best_match (ulaz modela),temperatura,24–48 h,5737,1.419,1.803,-0.765,65,2026-10-15,2026-12-24
+open_meteo_best_match (ulaz modela),temperatura,48+ h,3070,1.147,1.575,-0.138,62,2026-10-16,2026-12-24
+open_meteo_best_match (ulaz modela),vlaznost,0–24 h,5816,9.276,12.208,1.577,66,2026-10-14,2026-12-24
+open_meteo_best_match (ulaz modela),vlaznost,24–48 h,5737,8.962,11.947,1.495,65,2026-10-15,2026-12-24
+open_meteo_best_match (ulaz modela),vlaznost,48+ h,3070,7.546,10.261,-1.193,62,2026-10-16,2026-12-24
+open_meteo_ecmwf_ifs025,brzina_vetra,0–24 h,5864,1.984,2.738,-0.586,66,2026-10-14,2026-12-24
+open_meteo_ecmwf_ifs025,brzina_vetra,24–48 h,5787,2.271,3.106,-0.58,65,2026-10-15,2026-12-24
+open_meteo_ecmwf_ifs025,brzina_vetra,48+ h,3052,2.714,3.84,-0.803,62,2026-10-16,2026-12-24
+open_meteo_ecmwf_ifs025,insolacija,0–24 h,5864,14.949,36.225,2.197,66,2026-10-14,2026-12-24
+open_meteo_ecmwf_ifs025,insolacija,24–48 h,5787,17.962,41.992,5.03,65,2026-10-15,2026-12-24
+open_meteo_ecmwf_ifs025,insolacija,48+ h,3052,20.422,46.555,9.367,62,2026-10-16,2026-12-24
+open_meteo_ecmwf_ifs025,oblacnost,0–24 h,5864,14.86,26.99,-4.695,66,2026-10-14,2026-12-24
+open_meteo_ecmwf_ifs025,oblacnost,24–48 h,5787,18.331,31.133,-6.93,65,2026-10-15,2026-12-24
+open_meteo_ecmwf_ifs025,oblacnost,48+ h,3052,20.347,33.212,-9.219,62,2026-10-16,2026-12-24
+open_meteo_ecmwf_ifs025,padavine,0–24 h,5864,0.118,0.351,-0.022,66,2026-10-14,2026-12-24
+open_meteo_ecmwf_ifs025,padavine,24–48 h,5787,0.12,0.386,-0.033,65,2026-10-15,2026-12-24
+open_meteo_ecmwf_ifs025,padavine,48+ h,3052,0.16,0.485,-0.019,62,2026-10-16,2026-12-24
+open_meteo_ecmwf_ifs025,temperatura,0–24 h,5864,0.792,1.035,0.108,66,2026-10-14,2026-12-24
+open_meteo_ecmwf_ifs025,temperatura,24–48 h,5787,0.966,1.287,0.189,65,2026-10-15,2026-12-24
+open_meteo_ecmwf_ifs025,temperatura,48+ h,3052,1.073,1.454,0.268,62,2026-10-16,2026-12-24
+open_meteo_ecmwf_ifs025,vlaznost,0–24 h,5864,4.967,6.64,-0.09,66,2026-10-14,2026-12-24
+open_meteo_ecmwf_ifs025,vlaznost,24–48 h,5787,6.161,8.328,-1.377,65,2026-10-15,2026-12-24
+open_meteo_ecmwf_ifs025,vlaznost,48+ h,3052,7.059,9.349,-1.787,62,2026-10-16,2026-12-24
+open_meteo_gfs_seamless,brzina_vetra,0–24 h,5864,2.712,3.625,1.022,66,2026-10-14,2026-12-24
+open_meteo_gfs_seamless,brzina_vetra,24–48 h,5787,2.897,3.888,0.598,65,2026-10-15,2026-12-24
+open_meteo_gfs_seamless,brzina_vetra,48+ h,3052,3.144,4.331,0.391,62,2026-10-16,2026-12-24
+open_meteo_gfs_seamless,insolacija,0–24 h,5864,22.187,55.631,-9.576,66,2026-10-14,2026-12-24
+open_meteo_gfs_seamless,insolacija,24–48 h,5787,23.176,57.769,-7.532,65,2026-10-15,2026-12-24
+open_meteo_gfs_seamless,insolacija,48+ h,3052,26.091,61.101,-6.051,62,2026-10-16,2026-12-24
+open_meteo_gfs_seamless,oblacnost,0–24 h,5864,18.021,33.289,4.337,66,2026-10-14,2026-12-24
+open_meteo_gfs_seamless,oblacnost,24–48 h,5787,19.675,35.494,3.942,65,2026-10-15,2026-12-24
+open_meteo_gfs_seamless,oblacnost,48+ h,3052,20.581,36.841,4.005,62,2026-10-16,2026-12-24
+open_meteo_gfs_seamless,padavine,0–24 h,5864,0.143,0.516,0.005,66,2026-10-14,2026-12-24
+open_meteo_gfs_seamless,padavine,24–48 h,5787,0.135,0.445,-0.016,65,2026-10-15,2026-12-24
+open_meteo_gfs_seamless,padavine,48+ h,3052,0.169,0.54,-0.03,62,2026-10-16,2026-12-24
+open_meteo_gfs_seamless,temperatura,0–24 h,5864,1.599,2.004,1.274,66,2026-10-14,2026-12-24
+open_meteo_gfs_seamless,temperatura,24–48 h,5787,1.818,2.245,1.45,65,2026-10-15,2026-12-24
+open_meteo_gfs_seamless,temperatura,48+ h,3052,1.835,2.265,1.347,62,2026-10-16,2026-12-24
+open_meteo_gfs_seamless,vlaznost,0–24 h,5864,13.959,16.819,-13.026,66,2026-10-14,2026-12-24
+open_meteo_gfs_seamless,vlaznost,24–48 h,5787,14.397,17.481,-13.267,65,2026-10-15,2026-12-24
+open_meteo_gfs_seamless,vlaznost,48+ h,3052,14.466,17.381,-12.704,62,2026-10-16,2026-12-24
+open_meteo_icon_eu,brzina_vetra,0–24 h,5840,2.315,3.184,-0.664,66,2026-10-14,2026-12-24
+open_meteo_icon_eu,brzina_vetra,24–48 h,5763,2.586,3.54,-0.693,65,2026-10-15,2026-12-24
+open_meteo_icon_eu,brzina_vetra,48+ h,3048,2.868,3.84,-0.849,62,2026-10-16,2026-12-24
+open_meteo_icon_eu,insolacija,0–24 h,5840,16.459,40.468,-6.097,66,2026-10-14,2026-12-24
+open_meteo_icon_eu,insolacija,24–48 h,5763,17.423,41.894,-4.59,65,2026-10-15,2026-12-24
+open_meteo_icon_eu,insolacija,48+ h,3048,19.923,44.86,-1.322,62,2026-10-16,2026-12-24
+open_meteo_icon_eu,oblacnost,0–24 h,5840,16.789,28.21,6.372,66,2026-10-14,2026-12-24
+open_meteo_icon_eu,oblacnost,24–48 h,5763,19.21,31.704,4.607,65,2026-10-15,2026-12-24
+open_meteo_icon_eu,oblacnost,48+ h,3048,20.668,33.461,2.778,62,2026-10-16,2026-12-24
+open_meteo_icon_eu,padavine,0–24 h,5840,0.123,0.42,-0.007,66,2026-10-14,2026-12-24
+open_meteo_icon_eu,padavine,24–48 h,5763,0.124,0.415,-0.024,65,2026-10-15,2026-12-24
+open_meteo_icon_eu,padavine,48+ h,3048,0.139,0.455,-0.049,62,2026-10-16,2026-12-24
+open_meteo_icon_eu,temperatura,0–24 h,5840,0.806,1.04,-0.137,66,2026-10-14,2026-12-24
+open_meteo_icon_eu,temperatura,24–48 h,5763,0.925,1.209,-0.063,65,2026-10-15,2026-12-24
+open_meteo_icon_eu,temperatura,48+ h,3048,1.072,1.427,0.08,62,2026-10-16,2026-12-24
+open_meteo_icon_eu,vlaznost,0–24 h,5840,5.437,7.233,1.368,66,2026-10-14,2026-12-24
+open_meteo_icon_eu,vlaznost,24–48 h,5763,5.991,7.841,1.64,65,2026-10-15,2026-12-24
+open_meteo_icon_eu,vlaznost,48+ h,3048,6.49,8.362,1.222,62,2026-10-16,2026-12-24
+open_meteo_meteofrance_seamless,brzina_vetra,0–24 h,5840,4.354,5.601,3.515,66,2026-10-14,2026-12-24
+open_meteo_meteofrance_seamless,brzina_vetra,24–48 h,5763,4.371,5.703,3.117,65,2026-10-15,2026-12-24
+open_meteo_meteofrance_seamless,brzina_vetra,48+ h,3048,4.533,6.068,2.804,62,2026-10-16,2026-12-24
+open_meteo_meteofrance_seamless,insolacija,0–24 h,5840,16.992,42.307,-3.661,66,2026-10-14,2026-12-24
+open_meteo_meteofrance_seamless,insolacija,24–48 h,5763,18.05,44.781,-1.092,65,2026-10-15,2026-12-24
+open_meteo_meteofrance_seamless,insolacija,48+ h,3048,21.076,49.3,1.714,62,2026-10-16,2026-12-24
+open_meteo_meteofrance_seamless,oblacnost,0–24 h,5840,16.45,27.561,0.724,66,2026-10-14,2026-12-24
+open_meteo_meteofrance_seamless,oblacnost,24–48 h,5763,18.352,30.214,-1.372,65,2026-10-15,2026-12-24
+open_meteo_meteofrance_seamless,oblacnost,48+ h,3048,20.859,33.748,-2.129,62,2026-10-16,2026-12-24
+open_meteo_meteofrance_seamless,padavine,0–24 h,5840,0.112,0.35,-0.022,66,2026-10-14,2026-12-24
+open_meteo_meteofrance_seamless,padavine,24–48 h,5763,0.123,0.371,-0.019,65,2026-10-15,2026-12-24
+open_meteo_meteofrance_seamless,padavine,48+ h,3048,0.156,0.455,-0.005,62,2026-10-16,2026-12-24
+open_meteo_meteofrance_seamless,temperatura,0–24 h,5840,1.059,1.363,-0.513,66,2026-10-14,2026-12-24
+open_meteo_meteofrance_seamless,temperatura,24–48 h,5763,1.165,1.516,-0.49,65,2026-10-15,2026-12-24
+open_meteo_meteofrance_seamless,temperatura,48+ h,3048,1.221,1.591,-0.406,62,2026-10-16,2026-12-24
+open_meteo_meteofrance_seamless,vlaznost,0–24 h,5840,6.938,9.124,-0.728,66,2026-10-14,2026-12-24
+open_meteo_meteofrance_seamless,vlaznost,24–48 h,5763,7.73,10.165,-1.125,65,2026-10-15,2026-12-24
+open_meteo_meteofrance_seamless,vlaznost,48+ h,3048,8.669,11.307,-1.073,62,2026-10-16,2026-12-24
+open_meteo_ukmo_seamless,brzina_vetra,0–24 h,5840,2.658,3.444,1.208,66,2026-10-14,2026-12-24
+open_meteo_ukmo_seamless,brzina_vetra,24–48 h,5763,3.132,4.012,1.486,65,2026-10-15,2026-12-24
+open_meteo_ukmo_seamless,brzina_vetra,48+ h,3048,3.557,4.668,1.413,62,2026-10-16,2026-12-24
+open_meteo_ukmo_seamless,insolacija,0–24 h,5840,20.338,48.619,-1.935,66,2026-10-14,2026-12-24
+open_meteo_ukmo_seamless,insolacija,24–48 h,4375,20.68,48.749,0.205,65,2026-10-15,2026-12-24
+open_meteo_ukmo_seamless,oblacnost,0–24 h,5840,18.238,32.535,0.601,66,2026-10-14,2026-12-24
+open_meteo_ukmo_seamless,oblacnost,24–48 h,5763,20.886,35.642,-2.627,65,2026-10-15,2026-12-24
+open_meteo_ukmo_seamless,oblacnost,48+ h,3048,23.71,38.292,-0.328,62,2026-10-16,2026-12-24
+open_meteo_ukmo_seamless,padavine,0–24 h,5840,0.121,0.391,-0.019,66,2026-10-14,2026-12-24
+open_meteo_ukmo_seamless,padavine,24–48 h,5763,0.125,0.397,-0.027,65,2026-10-15,2026-12-24
+open_meteo_ukmo_seamless,padavine,48+ h,3048,0.148,0.46,-0.034,62,2026-10-16,2026-12-24
+open_meteo_ukmo_seamless,temperatura,0–24 h,5840,0.933,1.193,0.191,66,2026-10-14,2026-12-24
+open_meteo_ukmo_seamless,temperatura,24–48 h,5763,1.073,1.379,0.281,65,2026-10-15,2026-12-24
+open_meteo_ukmo_seamless,temperatura,48+ h,3048,1.24,1.559,0.382,62,2026-10-16,2026-12-24
+open_meteo_ukmo_seamless,vlaznost,0–24 h,5840,6.436,8.481,-1.133,66,2026-10-14,2026-12-24
+open_meteo_ukmo_seamless,vlaznost,24–48 h,5763,7.036,9.386,-2.25,65,2026-10-15,2026-12-24
+open_meteo_ukmo_seamless,vlaznost,48+ h,3048,7.959,10.488,-2.184,62,2026-10-16,2026-12-24
