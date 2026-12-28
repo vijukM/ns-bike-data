@@ -1,7 +1,17 @@
 {
- "generisano_utc": "2026-12-28T14:31Z",
+ "generisano_utc": "2026-12-28T14:44Z",
  "opis": "Istorija verzija aplikacije (iz git commit-ova; python -m sajt.verzije).",
  "verzije": [
+  {
+   "verzija": "1.3.06",
+   "datum": "2026-12-28T15:44",
+   "naslov": "Kamere: kolona kontrola se ne širi dok traje snimanje",
+   "stavke": [
+    "Vreme snimanja stoji desno od kolone, pa dugmad ostaju iste širine",
+    "Dugme za zaustavljanje ostaje crveno i kad je miš na njemu"
+   ],
+   "commit": null
+  },
   {
    "verzija": "1.3.05",
    "datum": "2026-12-28T15:31",
@@ -10,7 +20,7 @@
     "Svaka kamera se pri ulasku proveri preuzimanjem poslednjeg dela prenosa",
     "Kamera koja radi dobija sveži kadar kao sličicu, a ona koja ne radi sivu sličicu sa oznakom „Kamera ne radi“"
    ],
-   "commit": null
+   "commit": "cb243d4"
   },
   {
    "verzija": "1.3.04",
