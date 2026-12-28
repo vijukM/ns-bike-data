@@ -87,8 +87,9 @@ window.KM_SNIMAK = (() => {
   }
 
   /** Počinje snimanje klipa; vraća { stop(): Promise, pauza(bool), pocetak, zaslon }. naKraj se zove kad klip sam stane
-      (istek MAX_MIN ili korisnik prekine deljenje ekrana). */
-  async function snimi({ video, platno, naziv, id, okvir, naKraj }) {
+      (istek MAX_MIN ili `doMs` — kraj zakazanog snimanja — ili korisnik prekine deljenje ekrana). `deo` = broj dela
+      zakazanog snimanja (dodaje se u naziv fajla). */
+  async function snimi({ video, platno, naziv, id, okvir, naKraj, doMs, deo }) {
     if (!moze()) throw new Error("ovaj pregledač ne ume da snima video (MediaRecorder)");
     const tip = tipKlipa();
     let stream, tik = 0, ekran = null;
@@ -109,17 +110,18 @@ window.KM_SNIMAK = (() => {
       rec.onstop = () => {
         kraj(stream); kraj(ekran);
         const t = rec.mimeType || tip || "video/webm";
-        if (delovi.length) preuzmi(new Blob(delovi, { type: t }), ime(id, ekst(t)));
+        if (delovi.length) preuzmi(new Blob(delovi, { type: t }), ime(deo ? `${id}-deo${deo}` : id, ekst(t), new Date(pocetak)));
         ok(delovi.length > 0);
       };
       if (rec.state !== "inactive") rec.stop(); else rec.onstop();
     }));
     const samKraj = () => { stop().then(() => naKraj && naKraj()); };
-    const rok = setTimeout(samKraj, MAX_MIN * 60000);
+    const pocetak = Date.now();
+    const rok = setTimeout(samKraj, Math.max(1000, Math.min(MAX_MIN * 60000, doMs ? doMs - pocetak : Infinity)));
     if (ekran) ekran.getVideoTracks().forEach((t) => { t.onended = samKraj; });   // „Prekini deljenje“ u pregledaču
     rec.start(1000);
     return {
-      stop, pocetak: Date.now(), zaslon: !!ekran,
+      stop, pocetak, zaslon: !!ekran,
       pauza(p) { try { if (p && rec.state === "recording") rec.pause(); else if (!p && rec.state === "paused") rec.resume(); } catch (e) { /* */ } },
     };
   }

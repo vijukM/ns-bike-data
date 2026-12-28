@@ -2,7 +2,8 @@
    Štednja protoka: u mreži se prikazuju SLIČICE (poster), a živ prenos kreće tek kad se uđe u kameru (fokus).
    Dok se kamera ne otvori ne šalje se nijedan zahtev ka serveru prenosa. Napuštanjem kamere prenos i brojanje staju. Odgovor 403 = server pušta samo svoje sajtove (Referer); rešenje: no-referrer + proksi (kamere-proksi/).
    U fokusu: zum (scroll), pomeranje (prevlačenje), strelice ←/→, ceo ekran, i u okviru snimka kontrole — brojanje,
-   prikaz regiona i izbor klasa, snimanje klipa i snimak ekrana (assets/kamere-snimak.js). Region interesa (polje „roi“ u kamere.json, poligon 0–1) se zadaje unapred, kao i
+   prikaz regiona i izbor klasa, snimak ekrana i snimanje klipa (assets/kamere-snimak.js), uz zakazano snimanje (⋮: od–do,
+   čuva se u localStorage „ns-kamere-zakazano“, radi dok je strana otvorena). Region interesa (polje „roi“ u kamere.json, poligon 0–1) se zadaje unapred, kao i
    linije brojanja (polje „linije“): vide se na kameri (dugme „Linije“), a uz brojanje se broji ko ih pređe. */
 "use strict";
 
@@ -26,6 +27,7 @@
   const IKONA_STOP = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>`;
   const IKONA_SLIKA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+  const IKONA_VISE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/></svg>`;
   const IKONA_LEVO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
   const IKONA_DESNO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
 
@@ -262,8 +264,9 @@
       <div class="km-fokus-ram">
         <div class="km-kontrole">
           <div class="km-k-mali">
-            <button type="button" class="km-k-ik km-k-snimi" aria-pressed="false" aria-label="Snimi klip" title="Snimi klip (preuzima se kad zaustaviš)">${IKONA_SNIMI}</button>
             <button type="button" class="km-k-ik km-k-slika" aria-label="Snimak ekrana" title="Snimak ekrana (PNG)">${IKONA_SLIKA}</button>
+            <button type="button" class="km-k-ik km-k-snimi" aria-pressed="false" aria-label="Snimi klip" title="Snimi klip (preuzima se kad zaustaviš)">${IKONA_SNIMI}</button>
+            <button type="button" class="km-k-vise" aria-expanded="false" aria-haspopup="dialog" aria-label="Zakaži snimanje" title="Zakaži snimanje (od – do)">${IKONA_VISE}</button>
             <span class="km-k-vreme" role="status" aria-live="polite" hidden></span>
           </div>
           <button type="button" class="km-k-dug km-k-broj" aria-pressed="false">${IKONA_BROJ}<span>Brojanje</span></button>
@@ -273,6 +276,17 @@
             <button type="button" class="km-k-dug km-k-klase" aria-expanded="false" aria-haspopup="true">Broji: <b class="km-k-saz"></b> ▾</button>
             <div class="km-padaj-meni" role="menu" hidden>${Object.entries(SVE_KLASE).map(([kk, naz]) => `<label><input type="checkbox" value="${kk}"${izabraneKlase.has(kk) ? " checked" : ""}> ${naz}</label>`).join("")}</div>
           </div>
+        </div>
+        <div class="km-zak" role="dialog" aria-label="Zakaži snimanje" hidden>
+          <div class="km-zak-glava"><b>Zakaži snimanje</b><button type="button" class="km-zak-x" aria-label="Zatvori" title="Zatvori">✕</button></div>
+          <div class="km-zak-kam sitno" translate="no"></div>
+          <label class="km-zak-polje"><span>Od</span><input type="datetime-local" class="km-zak-od" step="60"></label>
+          <label class="km-zak-polje"><span>Do</span><input type="datetime-local" class="km-zak-do" step="60"></label>
+          <div class="km-zak-brzo"><span class="sitno">Trajanje:</span>${[15, 30, 60, 120].map((m) => `<button type="button" data-min="${m}">${m < 60 ? `${m} min` : `${m / 60} h`}</button>`).join("")}</div>
+          <button type="button" class="km-k-dug km-zak-dodaj">Zakaži</button>
+          <p class="km-zak-greska" role="alert" hidden></p>
+          <ul class="km-zak-spisak"></ul>
+          <p class="km-zak-nap sitno">Snima ovaj pregledač: strana mora ostati otvorena i vidljiva, a računar ne sme da zaspi. Kamera se sama otvori u zakazano vreme; duže snimanje se deli na klipove od 15 min.</p>
         </div>
       </div></div>`;
     document.body.appendChild(fokusEl);
@@ -304,9 +318,19 @@
     async function zaustaviSnimak() {
       if (!snimak) return;
       const s = snimak; snimak = null; clearInterval(snimakTik);
+      if (aktZak) { ukloniZak(aktZak.z); aktZak = null; }   // ručni prekid (■, napuštena kamera) otkazuje i zakazano
       osveziSnimak();
       const ima = await s.stop();
       javi(ima ? "klip preuzet" : "klip je prazan");
+    }
+    function brojiVreme() {
+      clearTimeout(porukaTik); clearInterval(snimakTik); kVreme.hidden = false; kVreme.classList.add("snima");
+      const tik = () => {
+        if (!snimak) return;
+        const t = trajanje(Date.now() - snimak.pocetak);
+        kVreme.textContent = aktZak ? `● ${t} · do ${satMin(new Date(aktZak.z.do))}` : `● ${t}`;
+      };
+      tik(); snimakTik = setInterval(tik, 500);
     }
     async function snimiToggle() {
       if (snimak) return zaustaviSnimak();
@@ -319,9 +343,7 @@
           snimak = null; clearInterval(snimakTik); osveziSnimak(); javi("klip preuzet");
         } });
         if (uFokusu !== i) { zaustaviSnimak(); return; }
-        clearTimeout(porukaTik); kVreme.hidden = false; kVreme.classList.add("snima");
-        const tik = () => { if (snimak) kVreme.textContent = `● ${trajanje(Date.now() - snimak.pocetak)}`; };
-        tik(); snimakTik = setInterval(tik, 500);
+        brojiVreme();
       } catch (e) { snimak = null; javi(greskaTekst(e)); }
       osveziSnimak();
     }
@@ -334,7 +356,125 @@
         ram.classList.remove("blic"); void ram.offsetWidth; ram.classList.add("blic");
       } catch (e) { if (!snimak) javi(greskaTekst(e)); }
     }
-    kartice.forEach((k, i) => k.addEventListener("km-stanje", () => { if (i === uFokusu) osveziSnimak(); }));
+    kartice.forEach((k, i) => k.addEventListener("km-stanje", () => { if (i === uFokusu) { osveziSnimak(); proveriZak(); } }));
+
+    // --- zakazano snimanje (⋮): [{id, od, do}] (ms) u localStorage; radi samo dok je ova strana otvorena i vidljiva.
+    //     U zakazano vreme kamera se sama otvori i snima; duže od KM_SNIMAK.MAX_MIN se deli na delove (svaki se preuzme). ---
+    const KLJUC_ZAK = "ns-kamere-zakazano", MAX_MIN_DELA = 15;
+    const kVise = fokusEl.querySelector(".km-k-vise"), kZak = fokusEl.querySelector(".km-zak");
+    const zOd = kZak.querySelector(".km-zak-od"), zDo = kZak.querySelector(".km-zak-do"), zGreska = kZak.querySelector(".km-zak-greska");
+    const idKam = (k) => k.id || "kamera";
+    const satMin = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const datumTekst = (d) => `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}.`;
+    const zaPolje = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}T${satMin(d)}`; };
+    const izPolja = (v) => { const t = v ? new Date(v).getTime() : NaN; return Number.isFinite(t) ? t : NaN; };
+    let zakazano = (() => {
+      try {
+        const z = JSON.parse(localStorage.getItem(KLJUC_ZAK) || "[]");
+        return Array.isArray(z) ? z.filter((x) => x && typeof x.id === "string" && Number.isFinite(x.od) && Number.isFinite(x.do)
+          && x.od < x.do && x.do > Date.now() && spisak.some((k) => idKam(k) === x.id)) : [];
+      } catch (e) { return []; }
+    })();
+    let aktZak = null, budan = null, zakGreska = new Set();
+    function sacuvajZak() {
+      try { localStorage.setItem(KLJUC_ZAK, JSON.stringify(zakazano.map(({ id, od, do: d }) => ({ id, od, do: d })))); } catch (e) { /* */ }
+      crtajZak(); budi();
+    }
+    function ukloniZak(z) { zakazano = zakazano.filter((x) => x !== z); sacuvajZak(); }
+    async function budi() {            // ekran ne sme da se ugasi dok čeka/snima zakazano (Wake Lock, gde postoji)
+      const treba = zakazano.length > 0 && !document.hidden;
+      try {
+        if (treba && !budan && navigator.wakeLock) { budan = await navigator.wakeLock.request("screen"); budan.addEventListener("release", () => { budan = null; }); }
+        else if (!treba && budan) { const b = budan; budan = null; await b.release(); }
+      } catch (e) { budan = null; }
+    }
+    function crtajZak() {
+      kVise.classList.toggle("ima", zakazano.length > 0);
+      const ul = kZak.querySelector(".km-zak-spisak");
+      const red = [...zakazano].sort((a, b) => a.od - b.od);
+      ul.innerHTML = red.map((z, n) => {
+        const k = spisak.find((x) => idKam(x) === z.id), a = new Date(z.od), b = new Date(z.do);
+        const kad = datumTekst(a) === datumTekst(b) ? `${datumTekst(a)} ${satMin(a)} – ${satMin(b)}` : `${datumTekst(a)} ${satMin(a)} – ${datumTekst(b)} ${satMin(b)}`;
+        return `<li${aktZak && aktZak.z === z ? ' class="snima"' : ""}><span class="km-zak-ime" translate="no">${esc(k ? k.naziv : z.id)}</span>
+          <span class="km-zak-kad">${kad}</span>${aktZak && aktZak.z === z ? '<span class="km-zak-oznaka">snima</span>' : ""}
+          <button type="button" class="km-zak-otkazi" data-n="${zakazano.indexOf(z)}" aria-label="Otkaži zakazano snimanje" title="Otkaži">✕</button></li>`;
+      }).join("") || `<li class="km-zak-prazno sitno">Nema zakazanih snimanja.</li>`;
+    }
+    function otvoriZak(o) {
+      kZak.hidden = !o; kVise.setAttribute("aria-expanded", o ? "true" : "false");
+      if (!o) return;
+      const kon = fokusEl.querySelector(".km-kontrole");
+      kZak.style.left = `${kon.offsetLeft + kon.offsetWidth + 6}px`;   // desno od kolone kontrola
+      if (!kKlaseMeni.hidden) { kKlaseMeni.hidden = true; kKlaseDug.setAttribute("aria-expanded", "false"); }
+      kZak.querySelector(".km-zak-kam").textContent = uFokusu >= 0 ? spisak[uFokusu].naziv : "";
+      const od = Math.ceil((Date.now() + 60000) / 300000) * 300000;   // sledećih „okruglih“ 5 min
+      zOd.value = zaPolje(od); zDo.value = zaPolje(od + 15 * 60000); zOd.min = zaPolje(Date.now());
+      zGreska.hidden = true; crtajZak();
+    }
+    function zakazi() {
+      const od = izPolja(zOd.value), d = izPolja(zDo.value), sad = Date.now();
+      const g = !Number.isFinite(od) || !Number.isFinite(d) ? "upiši početak i kraj"
+        : d <= od ? "kraj mora biti posle početka"
+          : d <= sad ? "kraj je već prošao"
+            : zakazano.some((z) => z.od < d && od < z.do) ? "preklapa se sa drugim zakazanim snimanjem" : "";
+      zGreska.textContent = g; zGreska.hidden = !g;
+      if (g || uFokusu < 0) return;
+      zakazano.push({ id: idKam(spisak[uFokusu]), od: Math.max(od, sad), do: d });
+      sacuvajZak(); javi("snimanje je zakazano", 2500); proveriZak();
+    }
+    let zadnjiPokusaj = 0;
+    function proveriZak() {
+      const t = Date.now();
+      const istekla = zakazano.filter((z) => z.do <= t && !(aktZak && aktZak.z === z));
+      if (istekla.length) { zakazano = zakazano.filter((z) => !istekla.includes(z)); sacuvajZak(); }
+      if (aktZak) return;
+      const z = zakazano.find((x) => x.od <= t && t < x.do && !zakGreska.has(x));
+      if (!z) return;
+      const i = spisak.findIndex((k) => idKam(k) === z.id);
+      if (i < 0) { ukloniZak(z); return; }
+      if (uFokusu !== i) { otvoriFokus(i); return; }       // snimanje krene kad prenos proradi (km-stanje / sledeća provera)
+      if (snimak) { zaustaviSnimak(); return; }          // ručni klip ove kamere se završi, zakazano krene pri sledećoj proveri
+      const st = kamere[i].stanje();
+      if (st === "radi") pokreniZak(z, i, 1);
+      else if (st === "ne-radi" && t - zadnjiPokusaj > 30000) { zadnjiPokusaj = t; kamere[i].pokreniUzivo(); }
+    }
+    async function pokreniZak(z, i, deo) {
+      aktZak = { z, deo }; crtajZak();
+      const delovi = z.do - z.od > MAX_MIN_DELA * 60000;
+      try {
+        await ucitajSnimak();
+        if (uFokusu !== i || !aktZak || aktZak.z !== z) { if (aktZak && aktZak.z === z) aktZak = null; return; }
+        snimak = await KM_SNIMAK.snimi({ ...kamere[i].zaSnimak(), okvir: ram, doMs: z.do, deo: delovi ? deo : 0, naKraj: () => {
+          snimak = null; clearInterval(snimakTik);
+          if (aktZak && aktZak.z === z && Date.now() < z.do - 2000 && uFokusu === i) { javi(`deo ${deo} preuzet`); pokreniZak(z, i, deo + 1); }
+          else { if (aktZak && aktZak.z === z) aktZak = null; ukloniZak(z); javi("zakazano snimanje je završeno", 6000); }
+          osveziSnimak();
+        } });
+        if (uFokusu !== i) { zaustaviSnimak(); return; }
+        brojiVreme();
+      } catch (e) {
+        snimak = null; aktZak = null; zakGreska.add(z); javi(e && e.name === "NotAllowedError" ? "zakazano snimanje nije uspelo (pregledač traži dozvolu)" : "zakazano snimanje nije uspelo", 8000);
+      }
+      osveziSnimak(); crtajZak();
+    }
+    kZak.addEventListener("click", (e) => {
+      const m = e.target.closest("[data-min]");
+      if (m) { const od = izPolja(zOd.value); if (Number.isFinite(od)) zDo.value = zaPolje(od + +m.dataset.min * 60000); return; }
+      if (e.target.closest(".km-zak-dodaj")) return zakazi();
+      if (e.target.closest(".km-zak-x")) return otvoriZak(false);
+      const ot = e.target.closest(".km-zak-otkazi");
+      if (ot) {
+        const z = zakazano[+ot.dataset.n]; if (!z) return;
+        if (aktZak && aktZak.z === z) zaustaviSnimak(); else ukloniZak(z);
+      }
+    });
+    zOd.addEventListener("change", () => {          // pomeren početak: zadrži trajanje
+      const od = izPolja(zOd.value), d = izPolja(zDo.value);
+      if (Number.isFinite(od) && (!Number.isFinite(d) || d <= od)) zDo.value = zaPolje(od + 15 * 60000);
+    });
+    crtajZak(); budi();
+    setInterval(proveriZak, 5000);
+    setTimeout(proveriZak, 800);
 
     function osveziKontrole() {
       if (uFokusu < 0) return;
@@ -384,7 +524,7 @@
     function ceoEkran() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (fokusEl.requestFullscreen) fokusEl.requestFullscreen().catch(() => {}); }
 
     ram.addEventListener("wheel", (e) => {
-      if (uFokusu < 0) return; e.preventDefault();
+      if (uFokusu < 0 || e.target.closest(".km-zak")) return; e.preventDefault();
       const r = ram.getBoundingClientRect(), cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2;
       const f = e.deltaY < 0 ? 1.15 : 1 / 1.15, nS = Math.min(8, Math.max(1, S * f)), k2 = nS / S;
       X = cx - (cx - X) * k2; Y = cy - (cy - Y) * k2; S = nS; if (S <= 1.001) { S = 1; X = 0; Y = 0; }
@@ -392,7 +532,7 @@
     }, { passive: false });
     // dupli klik: uvećaj ×2,5 tačno tamo gde je kliknuto; dupli klik na uvećanu sliku vraća ceo kadar
     ram.addEventListener("dblclick", (e) => {
-      if (uFokusu < 0 || e.target.closest(".km-kontrole")) return;
+      if (uFokusu < 0 || e.target.closest(".km-kontrole, .km-zak")) return;
       e.preventDefault();
       if (S > 1.01) { S = 1; X = 0; Y = 0; }
       else {
@@ -403,7 +543,7 @@
       if (z && !matchMedia("(prefers-reduced-motion: reduce)").matches) { z.style.transition = "transform .25s ease"; setTimeout(() => { z.style.transition = ""; }, 280); }
       primeniZum();
     });
-    ram.addEventListener("pointerdown", (e) => { if (uFokusu < 0 || S <= 1 || e.target.closest(".km-kontrole")) return; vuci = true; lx = e.clientX; ly = e.clientY; try { ram.setPointerCapture(e.pointerId); } catch (x) { /* */ } });
+    ram.addEventListener("pointerdown", (e) => { if (uFokusu < 0 || S <= 1 || e.target.closest(".km-kontrole, .km-zak")) return; vuci = true; lx = e.clientX; ly = e.clientY; try { ram.setPointerCapture(e.pointerId); } catch (x) { /* */ } });
     ram.addEventListener("pointermove", (e) => { if (!vuci) return; X += e.clientX - lx; Y += e.clientY - ly; lx = e.clientX; ly = e.clientY; primeniZum(); });
     const krajVuce = () => { vuci = false; };
     ram.addEventListener("pointerup", krajVuce); ram.addEventListener("pointercancel", krajVuce);
@@ -413,6 +553,9 @@
       if (e.target.closest(".km-fokus-prev")) return prebaci(-1);
       if (e.target.closest(".km-fokus-next")) return prebaci(1);
       if (e.target.closest(".km-fokus-cel")) return ceoEkran();
+      if (e.target.closest(".km-k-vise")) { e.stopPropagation(); return otvoriZak(kZak.hidden); }
+      if (e.composedPath().includes(kZak)) return;      // i kad je dugme u spisku već zamenjeno (otkazivanje)
+      if (!kZak.hidden) otvoriZak(false);
       if (e.target.closest(".km-k-snimi")) return snimiToggle();
       if (e.target.closest(".km-k-slika")) return napraviSliku();
       if (e.target.closest(".km-k-broj")) { kamere[uFokusu].brojToggle(); osveziKontrole(); return; }
@@ -430,6 +573,8 @@
     });
     addEventListener("keydown", (e) => {
       if (uFokusu < 0) return;
+      if (e.key === "Escape" && !kZak.hidden) { otvoriZak(false); kVise.focus(); return; }
+      if (e.target.closest && e.target.closest("input, select, textarea")) return;   // strelice u polju za datum
       if (e.key === "Escape") zatvoriFokus();
       else if (e.key === "ArrowLeft") prebaci(-1);
       else if (e.key === "ArrowRight") prebaci(1);
@@ -438,6 +583,7 @@
     document.addEventListener("visibilitychange", () => {
       if (uFokusu >= 0) kamere[uFokusu].pauzirajUzivo(document.hidden);
       if (snimak) snimak.pauza(document.hidden);          // sakriven tab: prenos stoji, pa i klip pauzira
+      budi();
     });
     addEventListener("pagehide", () => { if (snimak) zaustaviSnimak(); });
 
