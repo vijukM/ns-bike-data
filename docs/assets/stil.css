@@ -1826,7 +1826,18 @@ body.km-fokus-otvoren { overflow: hidden; }
 .km-povezivanje { font: 600 10.5px "JetBrains Mono", monospace; color: var(--t-light); letter-spacing: .06em; }
 .km-kartica[data-stanje="ne-radi"] .km-video { background: repeating-linear-gradient(135deg, #04162F 0 14px, #071d3b 14px 28px); }
 .km-kartica[data-stanje="ne-radi"] .ima-sliku video { filter: grayscale(.6) brightness(.55); }
-.km-video.bez-slike video { object-fit: cover; }   /* placeholder popunjava karticu */
+.km-video.bez-slike video { object-fit: cover; }
+/* provera pri ulasku: kamera ne radi → siva sličica, preko nje poluprozirna oznaka (precrtana kamera + natpis) */
+.km-ne-radi-sloj { position: absolute; inset: 0; z-index: 2; display: none; place-items: center; align-content: center; gap: 10px;
+  background: rgb(2 14 34 / .42); color: rgb(241 245 249 / .9); pointer-events: none; text-align: center; }
+.km-ne-radi-sloj svg { width: 78px; height: 78px; padding: 15px; border-radius: 50%; background: rgb(2 14 34 / .55);
+  border: 1.5px solid rgb(248 113 113 / .55); color: rgb(252 165 165 / .92); }
+.km-ne-radi-sloj span { padding: 4px 12px; border-radius: 999px; background: rgb(2 14 34 / .6); font: 700 13px "Inter", system-ui, sans-serif;
+  letter-spacing: .02em; }
+.km-video.ne-radi .km-ne-radi-sloj { display: grid; }
+.km-video.ne-radi video { filter: grayscale(1) brightness(.78) contrast(.92); }
+.km-fokus-ram .km-video .km-ne-radi-sloj { display: none; }        /* u fokusu stanje pokazuje sam prenos */
+.km-fokus-ram .km-video.ne-radi video { filter: none; }   /* placeholder popunjava karticu */
 .km-kartica[data-stanje="ne-radi"] .km-poruka,
 .km-kartica[data-stanje="ne-radi"] .ima-sliku .km-poruka { inset: auto 0 0 0; padding: 8px 14px; background: rgb(2 14 34 / .8); color: #CBD5E1; font-size: 12px; }
 .km-kartica[data-stanje="ne-radi"] .km-glava b { color: var(--t-muted); }
