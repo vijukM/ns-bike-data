@@ -1712,7 +1712,7 @@ body.km-fokus-otvoren { overflow: hidden; }
 .km-kontrole { position: absolute; left: 12px; bottom: 12px; z-index: 6; display: flex; flex-direction: column; gap: 6px; align-items: stretch;
   max-height: calc(100% - 24px); }
 .km-kontrole > .km-k-dug, .km-kontrole .km-padaj > .km-k-dug { width: 100%; justify-content: flex-start; }
-.km-k-mali { display: flex; align-items: center; gap: 6px; }
+.km-k-mali { position: relative; display: flex; align-items: center; gap: 6px; }
 .km-k-ik { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgb(148 163 184 / .25);
   background: rgb(2 14 34 / .82); color: #E8EEF7; cursor: pointer; backdrop-filter: blur(4px); }
 .km-k-ik svg { width: 18px; height: 18px; }
@@ -1720,7 +1720,9 @@ body.km-fokus-otvoren { overflow: hidden; }
 .km-k-ik:disabled { opacity: .45; cursor: default; }
 .km-k-snimi { color: #F87171; }
 .km-k-snimi.snima { background: #DC2626; border-color: transparent; color: #fff; }
-.km-k-vreme { padding: 5px 9px; border-radius: 999px; background: rgb(2 14 34 / .82); color: #E8EEF7; font: 600 11.5px "JetBrains Mono", monospace;
+.km-k-snimi.snima:hover:not(:disabled) { background: #B91C1C; }
+.km-k-vreme { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%);   /* van kolone: ne širi dugmad */
+  padding: 5px 9px; border-radius: 999px; background: rgb(2 14 34 / .82); color: #E8EEF7; font: 600 11.5px "JetBrains Mono", monospace;
   white-space: nowrap; backdrop-filter: blur(4px); }
 .km-k-vreme.snima { color: #FCA5A5; }
 .km-k-vreme[hidden] { display: none; }
