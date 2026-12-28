@@ -1,17 +1,28 @@
 {
- "generisano_utc": "2026-12-28T13:32Z",
+ "generisano_utc": "2026-12-28T14:01Z",
  "opis": "Istorija verzija aplikacije (iz git commit-ova; python -m sajt.verzije).",
  "verzije": [
   {
+   "verzija": "1.3.04",
+   "datum": "2026-12-28T15:01",
+   "naslov": "Kamere: zakazano snimanje i nov region na Bulevaru",
+   "stavke": [
+    "Dugme ⋮ pored snimanja: zakazivanje snimanja od–do (duže snimanje u delovima od 15 min)",
+    "Snimak ekrana levo od snimanja",
+    "Nov region i linije brojanja za kameru na Bulevaru Mihajla Pupina (pomerena kamera)"
+   ],
+   "commit": null
+  },
+  {
    "verzija": "1.3.03",
-   "datum": "2026-12-28T14:32",
+   "datum": "2026-12-28T14:33",
    "naslov": "Kamere: snimanje klipa i snimak ekrana",
    "stavke": [
     "U fokusu kamere dugmad za snimanje klipa (preuzima se kad se zaustavi) i snimak ekrana (PNG)",
     "Klip i slika sadrže region, linije, okvire brojanja i natpis sa kamerom i vremenom",
     "Kontrole (Brojanje, Region, Linije, Broji) u koloni levo"
    ],
-   "commit": null
+   "commit": "7563592"
   },
   {
    "verzija": "1.3.02",
