@@ -1,7 +1,17 @@
 {
- "generisano_utc": "2026-12-28T14:01Z",
+ "generisano_utc": "2026-12-28T14:31Z",
  "opis": "Istorija verzija aplikacije (iz git commit-ova; python -m sajt.verzije).",
  "verzije": [
+  {
+   "verzija": "1.3.05",
+   "datum": "2026-12-28T15:31",
+   "naslov": "Kamere: provera pri ulasku na stranu i sveža sličica",
+   "stavke": [
+    "Svaka kamera se pri ulasku proveri preuzimanjem poslednjeg dela prenosa",
+    "Kamera koja radi dobija sveži kadar kao sličicu, a ona koja ne radi sivu sličicu sa oznakom „Kamera ne radi“"
+   ],
+   "commit": null
+  },
   {
    "verzija": "1.3.04",
    "datum": "2026-12-28T15:01",
@@ -11,7 +21,7 @@
     "Snimak ekrana levo od snimanja",
     "Nov region i linije brojanja za kameru na Bulevaru Mihajla Pupina (pomerena kamera)"
    ],
-   "commit": null
+   "commit": "f2d62ae"
   },
   {
    "verzija": "1.3.03",

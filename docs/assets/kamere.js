@@ -1,6 +1,8 @@
 /* Strana „Kamere uživo“ (Admin): HLS prenosi kamera iz data/kamere.json. Spisak se menja samo u JSON-u.
    Štednja protoka: u mreži se prikazuju SLIČICE (poster), a živ prenos kreće tek kad se uđe u kameru (fokus).
-   Dok se kamera ne otvori ne šalje se nijedan zahtev ka serveru prenosa. Napuštanjem kamere prenos i brojanje staju. Odgovor 403 = server pušta samo svoje sajtove (Referer); rešenje: no-referrer + proksi (kamere-proksi/).
+   Pri ulasku na stranu svaka kamera se proveri jednom: preuzme se samo poslednji deo prenosa (jedan segment) — ako
+   stigne, kamera radi i taj kadar postaje sličica; ako ne, sličica je siva sa oznakom „Kamera ne radi“.
+   Napuštanjem kamere prenos i brojanje staju (poslednji kadar ostaje kao sličica). Odgovor 403 = server pušta samo svoje sajtove (Referer); rešenje: no-referrer + proksi (kamere-proksi/).
    U fokusu: zum (scroll), pomeranje (prevlačenje), strelice ←/→, ceo ekran, i u okviru snimka kontrole — brojanje,
    prikaz regiona i izbor klasa, snimak ekrana i snimanje klipa (assets/kamere-snimak.js), uz zakazano snimanje (⋮: od–do,
    čuva se u localStorage „ns-kamere-zakazano“, radi dok je strana otvorena). Region interesa (polje „roi“ u kamere.json, poligon 0–1) se zadaje unapred, kao i
@@ -10,6 +12,8 @@
 (async () => {
   const main = document.getElementById("sadrzaj");
   const ROK_MS = 20000;            // koliko se čeka da prenos krene pre nego što se proglasi „ne radi“
+  const ROK_PROVERE = 15000;       // provera pri ulasku na stranu (jedan segment) — posle ovoliko: „ne radi“
+  const SLICICA_SIRINA = 720;      // sveža sličica iz provere (webp)
   const NEMA_SLIKE = "assets/slike/kamere/nema-slike.svg";
   const P403 = "Server kamere ne dozvoljava prikaz sa ovog sajta (403).";
   const PNE = "Prenos trenutno ne radi.";
@@ -27,6 +31,8 @@
   const IKONA_STOP = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>`;
   const IKONA_SLIKA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+  const IKONA_NE_RADI = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="8" y="20" width="34" height="26" rx="5"/><path d="M42 29l13-8v24l-13-8z"/><circle cx="25" cy="33" r="6"/><path d="M7 9l50 48" stroke-width="4.2"/></svg>`;
   const IKONA_VISE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/></svg>`;
   const IKONA_LEVO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
   const IKONA_DESNO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
@@ -94,6 +100,7 @@
     const video = el.querySelector("video"), stanjeEl = el.querySelector(".km-stanje"), poruka = el.querySelector(".km-poruka"), brojEl = el.querySelector(".km-broj");
     const platno = el.querySelector(".km-platno");
     let hls = null, tajmer = 0, stanje = "mirno", aktivna = null, kod = 0, brojac = null;
+    let provera = "";                  // "" (još nije), "proverava", "radi", "ne-radi" — oznaka u mreži
     let uzivo = false, brojOn = false;
     const roi = (k.roi && k.roi.length >= 3) ? k.roi : null;
     let roiOn = !!roi;                 // podrazumevano prikaži region ako ga ima
@@ -102,20 +109,73 @@
     let linOn = linije.length > 0;      // linije se podrazumevano vide
     const tabla = el.querySelector(".km-linije-tabla");
     const sveAdrese = () => adrese(k.url, !!k.bez_druge_adrese);
-    if (k.slika) { const im = new Image(); im.onerror = () => { video.poster = NEMA_SLIKE; }; im.src = k.slika; }   // spoljna sličica ne radi → placeholder
+    if (k.slika) { const im = new Image(); im.onerror = () => { if (!/^data:/.test(video.poster)) video.poster = NEMA_SLIKE; }; im.src = k.slika; }   // spoljna sličica ne radi → placeholder
 
     const vidEl = el.querySelector(".km-video");
     function postavi(novo, tekst = "") {
       stanje = novo; el.dataset.stanje = novo;
       vidEl.classList.toggle("ucitava", novo === "povezivanje" && uzivo);   // krug dok prenos ne krene
+      if (novo === "radi" || novo === "ne-radi") oznaci(novo);   // fokus potvrdi/ispravi proveru
       stanjeEl.innerHTML = novo === "radi" ? LJ.stalnoUzivo(true)
         : novo === "ne-radi" ? LJ.stalnoUzivo(false, "NE RADI")
-          : novo === "mirno" ? ""
+          : novo === "mirno" ? (provera === "radi" ? LJ.stalnoUzivo(true, "RADI") : provera === "ne-radi" ? LJ.stalnoUzivo(false, "NE RADI")
+            : provera === "proverava" ? `<span class="km-povezivanje">provera…</span>` : "")
             : `<span class="km-povezivanje">povezivanje…</span>`;
       poruka.textContent = tekst; poruka.hidden = !tekst;
       el.dispatchEvent(new CustomEvent("km-stanje"));     // fokus osveži dugmad (snimanje i snimak traže sliku)
     }
 
+
+    function oznaci(r) { provera = r; vidEl.classList.toggle("ne-radi", r === "ne-radi"); }
+    function slicicaIz(v) {            // trenutni kadar → sličica (webp); null ako ne može (npr. „zaprljano“ platno)
+      try {
+        if (!v.videoWidth) return null;
+        const kk = Math.min(1, SLICICA_SIRINA / v.videoWidth), c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * kk); c.height = Math.round(v.videoHeight * kk);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        const u = c.toDataURL("image/webp", 0.82);
+        return u.length > 2000 ? u : null;
+      } catch (e) { return null; }
+    }
+    function postaviSlicicu(u) { if (!u) return; video.poster = u; vidEl.classList.remove("bez-slike"); vidEl.classList.add("ima-sliku"); }
+    /** Provera pri ulasku na stranu: poseban, nevidljiv video učita samo poslednji deo prenosa (hls.js: 1 segment),
+        uzme kadar kao sličicu i odmah se ugasi. Vraća Promise<boolean> (radi). */
+    function proveri() {
+      if (uzivo) return Promise.resolve(stanje === "radi");
+      provera = "proverava"; if (stanje === "mirno") postavi("mirno");
+      return new Promise((gotovo) => {
+        const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto";
+        let h = null, kraj = false;
+        const zavrsi = (radi) => {
+          if (kraj) return; kraj = true; clearTimeout(rok);
+          if (radi && !uzivo) postaviSlicicu(slicicaIz(v));
+          try { if (h) h.destroy(); } catch (e) { /* */ }
+          v.removeAttribute("src"); try { v.load(); } catch (e) { /* */ }
+          if (!uzivo) { oznaci(radi ? "radi" : "ne-radi"); if (stanje === "mirno") postavi("mirno"); }
+          gotovo(radi);
+        };
+        const rok = setTimeout(() => zavrsi(false), ROK_PROVERE);
+        const kadar = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => zavrsi(true)); else setTimeout(() => zavrsi(true), 200); };
+        v.addEventListener("playing", kadar, { once: true });
+        const probajUrl = (spisak) => {
+          if (kraj) return;
+          if (!spisak.length) return zavrsi(false);
+          const [url, ...ost] = spisak;
+          if (window.Hls && Hls.isSupported()) {
+            if (h) h.destroy();
+            h = new Hls({ liveSyncDurationCount: 1, maxBufferLength: 2, maxMaxBufferLength: 4, backBufferLength: 0,
+              manifestLoadingMaxRetry: 0, levelLoadingMaxRetry: 0, fragLoadingMaxRetry: 1, capLevelToPlayerSize: false });
+            h.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) probajUrl(ost); });
+            h.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
+            h.loadSource(krozProksi(url)); h.attachMedia(v);
+          } else if (nativniHls()) {
+            v.onerror = () => probajUrl(ost);
+            v.src = krozProksi(url); v.play().catch(() => {});
+          } else zavrsi(false);
+        };
+        probajUrl(sveAdrese());
+      });
+    }
 
     // --- region (statički prikaz kad se ne broji) ---
     function osveziRoi() {
@@ -183,7 +243,8 @@
         video.src = krozProksi(url); video.play().catch(() => {});
       } else { clearTimeout(tajmer); postavi("ne-radi", "Ovaj pregledač ne može da prikaže prenos (HLS)."); }
     }
-    function zaustaviUzivo() {    // napuštena kamera: prenos i brojanje staju
+    function zaustaviUzivo() {    // napuštena kamera: prenos i brojanje staju (poslednji kadar ostaje kao sličica)
+      if (stanje === "radi") postaviSlicicu(slicicaIz(video));
       uzivo = false; clearTimeout(tajmer);
       brojStop();
       ugasiHls();
@@ -204,7 +265,7 @@
     function linToggle() { linOn = !linOn; osveziRoi(); return linOn; }
 
     return {
-      pokreniUzivo, zaustaviUzivo, pauzirajUzivo, osveziRoi, brojToggle, roiToggle, linToggle,
+      pokreniUzivo, zaustaviUzivo, pauzirajUzivo, proveri, osveziRoi, brojToggle, roiToggle, linToggle,
       imaRoi: () => !!roi, roiPokr: () => roi ? Math.round(povrsina(roi) * 100) : 0, brLinija: () => linije.length,
       stBroj: () => brojOn, stRoi: () => roiOn, stLin: () => linOn, stanje: () => stanje,
       zaSnimak: () => ({ video, platno, naziv: k.naziv, id: k.id || "kamera" }),
@@ -235,6 +296,7 @@
             <div class="km-broj" hidden></div>
             <div class="km-linije-tabla" hidden></div>
             <div class="km-poruka" hidden></div>
+            <div class="km-ne-radi-sloj" aria-hidden="true">${IKONA_NE_RADI}<span>Kamera ne radi</span></div>
             <div class="km-ucitava" role="status" aria-label="Učitavam prenos"><span class="km-krug"></span><span>Učitavam prenos…</span></div>
             <div class="km-alati">
               <button type="button" class="ikonica-dugme km-ceo" aria-label="Otvori uživo: ${esc(k.naziv)}" title="Otvori uživo (fokus)">${LJ.ik("expand")}</button>
@@ -245,6 +307,11 @@
       ${spisak.length ? "" : `<p class="sitno">U data/kamere.json nema kamera.</p>`}`;
     const kartice = [...main.querySelectorAll(".km-kartica")];
     kamere = kartice.map((el, i) => kamera(spisak[i], el));
+    // provera pri ulasku: najviše 3 kamere odjednom, svaka preuzme samo poslednji deo prenosa
+    (async () => {
+      const red = kamere.slice(); const radnik = async () => { while (red.length) await red.shift().proveri(); };
+      await Promise.all([radnik(), radnik(), radnik()]);
+    })();
 
     // --- fokus: uvećana jedna kamera; živ prenos, zum, pomeranje, strelice, ceo ekran, kontrole u snimku ---
     const fokusEl = document.createElement("div");

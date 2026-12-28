@@ -1675,6 +1675,9 @@ window.PREVOD_EN = {
 "Prenos trenutno ne radi": "The stream is not working right now",
 "Prenos trenutno ne radi.": "The stream is not working right now.",
 "NE RADI": "DOWN",
+"Kamera ne radi": "Camera not working",
+"RADI": "UP",
+"provera…": "checking…",
 
 // ================================================================ preuzimanje: oznake nepravilnosti
 "{0} {1}, čitanje {2}: pročitano u {3} · {4}": "{0} {1}, reading {2}: read at {3} · {4}",
