@@ -2,7 +2,7 @@
    Štednja protoka: u mreži se prikazuju SLIČICE (poster), a živ prenos kreće tek kad se uđe u kameru (fokus).
    Dok se kamera ne otvori ne šalje se nijedan zahtev ka serveru prenosa. Napuštanjem kamere prenos i brojanje staju. Odgovor 403 = server pušta samo svoje sajtove (Referer); rešenje: no-referrer + proksi (kamere-proksi/).
    U fokusu: zum (scroll), pomeranje (prevlačenje), strelice ←/→, ceo ekran, i u okviru snimka kontrole — brojanje,
-   prikaz regiona i izbor klasa. Region interesa (polje „roi“ u kamere.json, poligon 0–1) se zadaje unapred, kao i
+   prikaz regiona i izbor klasa, snimanje klipa i snimak ekrana (assets/kamere-snimak.js). Region interesa (polje „roi“ u kamere.json, poligon 0–1) se zadaje unapred, kao i
    linije brojanja (polje „linije“): vide se na kameri (dugme „Linije“), a uz brojanje se broji ko ih pređe. */
 "use strict";
 
@@ -22,6 +22,10 @@
     <path d="M5 4 19 7 17 20 8 18 3 11Z"/></svg>`;
   const IKONA_LINIJE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 17 20 7"/><path d="M4 8h4M16 16h4"/></svg>`;
+  const IKONA_SNIMI = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle class="km-tacka" cx="12" cy="12" r="4.6" fill="currentColor"/></svg>`;
+  const IKONA_STOP = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>`;
+  const IKONA_SLIKA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
   const IKONA_LEVO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
   const IKONA_DESNO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
 
@@ -107,6 +111,7 @@
           : novo === "mirno" ? ""
             : `<span class="km-povezivanje">povezivanje…</span>`;
       poruka.textContent = tekst; poruka.hidden = !tekst;
+      el.dispatchEvent(new CustomEvent("km-stanje"));     // fokus osveži dugmad (snimanje i snimak traže sliku)
     }
 
 
@@ -200,6 +205,7 @@
       pokreniUzivo, zaustaviUzivo, pauzirajUzivo, osveziRoi, brojToggle, roiToggle, linToggle,
       imaRoi: () => !!roi, roiPokr: () => roi ? Math.round(povrsina(roi) * 100) : 0, brLinija: () => linije.length,
       stBroj: () => brojOn, stRoi: () => roiOn, stLin: () => linOn, stanje: () => stanje,
+      zaSnimak: () => ({ video, platno, naziv: k.naziv, id: k.id || "kamera" }),
     };
   }
 
@@ -255,6 +261,11 @@
       </div>
       <div class="km-fokus-ram">
         <div class="km-kontrole">
+          <div class="km-k-mali">
+            <button type="button" class="km-k-ik km-k-snimi" aria-pressed="false" aria-label="Snimi klip" title="Snimi klip (preuzima se kad zaustaviš)">${IKONA_SNIMI}</button>
+            <button type="button" class="km-k-ik km-k-slika" aria-label="Snimak ekrana" title="Snimak ekrana (PNG)">${IKONA_SLIKA}</button>
+            <span class="km-k-vreme" role="status" aria-live="polite" hidden></span>
+          </div>
           <button type="button" class="km-k-dug km-k-broj" aria-pressed="false">${IKONA_BROJ}<span>Brojanje</span></button>
           <button type="button" class="km-k-dug km-k-roi" aria-pressed="false">${IKONA_REGION}<span>Region</span></button>
           <button type="button" class="km-k-dug km-k-lin" aria-pressed="false">${IKONA_LINIJE}<span>Linije</span></button>
@@ -272,6 +283,59 @@
     osveziSaz();
     let uFokusu = -1, S = 1, X = 0, Y = 0, vuci = false, lx = 0, ly = 0;
 
+    // --- snimanje klipa i snimak ekrana (assets/kamere-snimak.js, učitava se na prvi klik) ---
+    const kSnimi = fokusEl.querySelector(".km-k-snimi"), kSlika = fokusEl.querySelector(".km-k-slika"), kVreme = fokusEl.querySelector(".km-k-vreme");
+    let snimak = null, snimakTik = 0, porukaTik = 0;
+    const ucitajSnimak = () => LJ.ucitajSkript("assets/kamere-snimak.js");
+    function javi(t, ms = 3500) {        // kratka poruka pored dugmadi (greška, „preuzeto“)
+      clearTimeout(porukaTik); kVreme.hidden = false; kVreme.classList.remove("snima"); kVreme.textContent = t;
+      porukaTik = setTimeout(() => { if (!snimak) kVreme.hidden = true; }, ms);
+    }
+    const trajanje = (ms) => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+    const greskaTekst = (e) => (e && e.name === "NotAllowedError" ? "snimanje nije dozvoljeno" : (e && e.message) || "nije uspelo");
+    function osveziSnimak() {
+      const radi = uFokusu >= 0 && kamere[uFokusu].stanje() === "radi";
+      kSnimi.disabled = !radi && !snimak; kSlika.disabled = !radi;
+      kSnimi.classList.toggle("snima", !!snimak); kSnimi.setAttribute("aria-pressed", snimak ? "true" : "false");
+      kSnimi.innerHTML = snimak ? IKONA_STOP : IKONA_SNIMI;
+      kSnimi.setAttribute("aria-label", snimak ? "Zaustavi snimanje" : "Snimi klip");
+      kSnimi.title = snimak ? "Zaustavi snimanje (klip se preuzima)" : "Snimi klip (preuzima se kad zaustaviš)";
+    }
+    async function zaustaviSnimak() {
+      if (!snimak) return;
+      const s = snimak; snimak = null; clearInterval(snimakTik);
+      osveziSnimak();
+      const ima = await s.stop();
+      javi(ima ? "klip preuzet" : "klip je prazan");
+    }
+    async function snimiToggle() {
+      if (snimak) return zaustaviSnimak();
+      if (uFokusu < 0 || kamere[uFokusu].stanje() !== "radi") return;
+      const i = uFokusu;
+      try {
+        await ucitajSnimak();
+        if (uFokusu !== i) return;
+        snimak = await KM_SNIMAK.snimi({ ...kamere[i].zaSnimak(), okvir: ram, naKraj: () => {
+          snimak = null; clearInterval(snimakTik); osveziSnimak(); javi("klip preuzet");
+        } });
+        if (uFokusu !== i) { zaustaviSnimak(); return; }
+        clearTimeout(porukaTik); kVreme.hidden = false; kVreme.classList.add("snima");
+        const tik = () => { if (snimak) kVreme.textContent = `● ${trajanje(Date.now() - snimak.pocetak)}`; };
+        tik(); snimakTik = setInterval(tik, 500);
+      } catch (e) { snimak = null; javi(greskaTekst(e)); }
+      osveziSnimak();
+    }
+    async function napraviSliku() {
+      if (uFokusu < 0 || kamere[uFokusu].stanje() !== "radi") return;
+      try {
+        await ucitajSnimak();
+        await KM_SNIMAK.slika({ ...kamere[uFokusu].zaSnimak(), okvir: ram });
+        if (!snimak) javi("snimak preuzet", 2200);
+        ram.classList.remove("blic"); void ram.offsetWidth; ram.classList.add("blic");
+      } catch (e) { if (!snimak) javi(greskaTekst(e)); }
+    }
+    kartice.forEach((k, i) => k.addEventListener("km-stanje", () => { if (i === uFokusu) osveziSnimak(); }));
+
     function osveziKontrole() {
       if (uFokusu < 0) return;
       const km = kamere[uFokusu];
@@ -280,6 +344,7 @@
       kDugRoi.setAttribute("aria-pressed", km.stRoi() ? "true" : "false"); kDugRoi.classList.toggle("ukljuceno", km.stRoi());
       kDugLin.hidden = !km.brLinija();
       kDugLin.setAttribute("aria-pressed", km.stLin() ? "true" : "false"); kDugLin.classList.toggle("ukljuceno", km.stLin());
+      osveziSnimak();
     }
     function primeniZum() {
       const z = ram.querySelector(".km-zum"); if (!z) return;
@@ -292,6 +357,7 @@
       const kart = kartice[uFokusu], vid = ram.querySelector(".km-video");
       if (vid) { const z = vid.querySelector(".km-zum"); if (z) z.style.transform = ""; kart.insertBefore(vid, kart.querySelector(".km-glava")); }
       kart.classList.remove("u-fokusu");
+      zaustaviSnimak();                  // klip se završi i preuzme kad se napusti kamera
       kamere[uFokusu].zaustaviUzivo();   // prenos i brojanje staju kad se napusti kamera
     }
     function otvoriFokus(i) {
@@ -347,6 +413,8 @@
       if (e.target.closest(".km-fokus-prev")) return prebaci(-1);
       if (e.target.closest(".km-fokus-next")) return prebaci(1);
       if (e.target.closest(".km-fokus-cel")) return ceoEkran();
+      if (e.target.closest(".km-k-snimi")) return snimiToggle();
+      if (e.target.closest(".km-k-slika")) return napraviSliku();
       if (e.target.closest(".km-k-broj")) { kamere[uFokusu].brojToggle(); osveziKontrole(); return; }
       if (e.target.closest(".km-k-roi")) { kamere[uFokusu].roiToggle(); osveziKontrole(); return; }
       if (e.target.closest(".km-k-lin")) { kamere[uFokusu].linToggle(); osveziKontrole(); return; }
@@ -367,7 +435,11 @@
       else if (e.key === "ArrowRight") prebaci(1);
     });
     addEventListener("resize", () => { if (uFokusu >= 0) kamere[uFokusu].osveziRoi(); });
-    document.addEventListener("visibilitychange", () => { if (uFokusu >= 0) kamere[uFokusu].pauzirajUzivo(document.hidden); });
+    document.addEventListener("visibilitychange", () => {
+      if (uFokusu >= 0) kamere[uFokusu].pauzirajUzivo(document.hidden);
+      if (snimak) snimak.pauza(document.hidden);          // sakriven tab: prenos stoji, pa i klip pauzira
+    });
+    addEventListener("pagehide", () => { if (snimak) zaustaviSnimak(); });
 
     // klik na karticu / dugme → otvori fokus (klik na kontrole u fokusu ide gore)
     document.addEventListener("click", (e) => {
