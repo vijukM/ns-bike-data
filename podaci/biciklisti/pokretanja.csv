@@ -1797,3 +1797,5 @@ pocetak_utc,kraj_utc,okidac,metod,ishod,fajl
 2027-01-01T10:02:37Z,2027-01-01T10:02:38Z,cron-job.org,brza,procitano,2027/01/01/1102
 2027-01-01T11:02:36Z,2027-01-01T11:02:37Z,cron-job.org,brza,procitano,2027/01/01/1202
 2027-01-01T12:02:36Z,2027-01-01T12:02:37Z,cron-job.org,brza,procitano,2027/01/01/1302
+2027-01-01T13:02:35Z,2027-01-01T13:03:36Z,cron-job.org,brza,greska,
+2027-01-01T13:03:49Z,2027-01-01T13:09:41Z,cron-job.org,auto,greska,
