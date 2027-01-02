@@ -1840,3 +1840,5 @@ pocetak_utc,kraj_utc,okidac,metod,ishod,fajl
 2027-01-02T07:03:51Z,2027-01-02T07:09:42Z,cron-job.org,auto,greska,
 2027-01-02T07:50:37Z,2027-01-02T07:51:38Z,rezerva,brza,greska,
 2027-01-02T07:51:57Z,2027-01-02T07:57:42Z,rezerva,auto,greska,
+2027-01-02T08:02:32Z,2027-01-02T08:03:33Z,cron-job.org,brza,greska,
+2027-01-02T08:03:46Z,2027-01-02T08:09:41Z,cron-job.org,auto,greska,
